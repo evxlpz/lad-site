@@ -25,7 +25,8 @@ TRACK_JS = ('<script>document.addEventListener("click",function(ev){var a=ev.tar
             'var h=a.href||"",t=h.indexOf("t.me/")>-1?"telegram":h.indexOf("freelancehunt")>-1?"freelancehunt":h.indexOf("youtube")>-1?"youtube":'
             '(a.classList.contains("modcard")||a.closest(".artcta"))?"module":"";if(!t)return;'
             'var s=a.closest(".tgbar,.ctaband,.hero,.artcta,.modcard,.foot,.prose,section,header");'
-            'gtag("event","lead_click",{link_type:t,place:s?(s.className.split(" ")[0]||s.tagName.toLowerCase()):"",transport_type:"beacon"})});</script>')
+            'var p=s?((String(s.className).match(/tgbar|ctaband|hero|artcta|modcard|foot|prose/)||[s.tagName.toLowerCase()])[0]):"";'
+            'gtag("event","lead_click",{link_type:t,place:p,transport_type:"beacon"})});</script>')
 BRAND = 'Лад'
 TODAY = datetime.date.today().isoformat()
 
