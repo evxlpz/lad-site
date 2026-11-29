@@ -19,7 +19,7 @@ TG = 'https://t.me/yadhtl'
 FH = 'https://freelancehunt.com/freelancer/evxlpz.html'
 YT = 'https://www.youtube.com/channel/UCutJdtdGbsTM69pcIEDau4Q'
 # 29.11: Google Analytics 4 (G-…); порожньо — лічильник не вантажиться, натискання не рахуються
-GA = ''
+GA = 'G-QM05R8RQCR'
 # 29.11: натискання на Telegram / Freelancehunt / YouTube / модуль → подія lead_click у GA4 (link_type, place)
 TRACK_JS = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("a");if(!a||!window.gtag)return;'
             'var h=a.href||"",t=h.indexOf("t.me/")>-1?"telegram":h.indexOf("freelancehunt")>-1?"freelancehunt":h.indexOf("youtube")>-1?"youtube":'
