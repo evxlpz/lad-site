@@ -18,6 +18,14 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build', 'ru' if 
 TG = 'https://t.me/yadhtl'
 FH = 'https://freelancehunt.com/freelancer/evxlpz.html'
 YT = 'https://www.youtube.com/channel/UCutJdtdGbsTM69pcIEDau4Q'
+# 29.11: Google Analytics 4 (G-…); порожньо — лічильник не вантажиться, натискання не рахуються
+GA = ''
+# 29.11: натискання на Telegram / Freelancehunt / YouTube / модуль → подія lead_click у GA4 (link_type, place)
+TRACK_JS = ('<script>document.addEventListener("click",function(ev){var a=ev.target.closest("a");if(!a||!window.gtag)return;'
+            'var h=a.href||"",t=h.indexOf("t.me/")>-1?"telegram":h.indexOf("freelancehunt")>-1?"freelancehunt":h.indexOf("youtube")>-1?"youtube":'
+            '(a.classList.contains("modcard")||a.closest(".artcta"))?"module":"";if(!t)return;'
+            'var s=a.closest(".tgbar,.ctaband,.hero,.artcta,.modcard,.foot,.prose,section,header");'
+            'gtag("event","lead_click",{link_type:t,place:s?(s.className.split(" ")[0]||s.tagName.toLowerCase()):"",transport_type:"beacon"})});</script>')
 BRAND = 'Лад'
 TODAY = datetime.date.today().isoformat()
 
@@ -180,6 +188,8 @@ def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:lar
 <link rel="alternate" hreflang="x-default" href="{BASE}{path}">
 ''' if indexable else ''
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ''
+    ga_tag = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>\n'
+              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA}");</script>\n') if GA else ''
     return f'''<!doctype html>
 <html lang="{'ru' if RU else 'uk'}">
 <head>
@@ -206,8 +216,8 @@ def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:lar
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{root}fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=20112026b">
-{ld_tag}</head>
+<link rel="stylesheet" href="{root}style.css?v=29112026">
+{ld_tag}{ga_tag}</head>
 <body>
 '''
 
@@ -217,7 +227,7 @@ def header(root, back=False):
     return f'<header class="wrap top"><a class="logo" href="{root}"><span class="mark">{LOGO_SVG}</span>{BRAND}</a>{nav}</header>\n'
 
 def footer():
-    return f'<footer class="foot"><div class="wrap"><span>© {datetime.date.today().year} {BRAND} · Автоматизація e-commerce · <a href="{SITE}/tsiny/">{'Цены' if RU else 'Ціни'}</a> · <a href="{SITE}/pytannia/">{'Вопросы и ответы' if RU else 'Питання й відповіді'}</a> · <a href="{SITE}/statti/">{'Статьи' if RU else 'Статті'}</a> · <a href="{TG}">Telegram @yadhtl</a> · <a href="{FH}" rel="noopener">{'Отзывы на Freelancehunt' if RU else 'Відгуки на Freelancehunt'}</a> · <a href="{YT}" rel="noopener">{'Видео на YouTube' if RU else 'Відео на YouTube'}</a></span><a class="langlink" href="{(BASE + CUR) if RU else (BASE + '/ru' + (CUR if CUR != '/404.html' else '/'))}" hreflang="{'uk' if RU else 'ru'}">{'Українською' if RU else 'Російською'}</a></div></footer>\n</body>\n</html>\n'
+    return f'<footer class="foot"><div class="wrap"><span>© {datetime.date.today().year} {BRAND} · Автоматизація e-commerce · <a href="{SITE}/tsiny/">{'Цены' if RU else 'Ціни'}</a> · <a href="{SITE}/pytannia/">{'Вопросы и ответы' if RU else 'Питання й відповіді'}</a> · <a href="{SITE}/statti/">{'Статьи' if RU else 'Статті'}</a> · <a href="{TG}">Telegram @yadhtl</a> · <a href="{FH}" rel="noopener">{'Отзывы на Freelancehunt' if RU else 'Відгуки на Freelancehunt'}</a> · <a href="{YT}" rel="noopener">{'Видео на YouTube' if RU else 'Відео на YouTube'}</a></span><a class="langlink" href="{(BASE + CUR) if RU else (BASE + '/ru' + (CUR if CUR != '/404.html' else '/'))}" hreflang="{'uk' if RU else 'ru'}">{'Українською' if RU else 'Російською'}</a></div></footer>\n<a class="tgbar" href="{TG}">{'Написать в Telegram' if RU else 'Написати в Telegram'}</a>\n{TRACK_JS if GA else ''}</body>\n</html>\n'
 
 def cta(title, text):
     return f'''<section class="dark" id="contact"><div class="wrap ctaband">
@@ -243,7 +253,13 @@ def write(path, s):
     open(full, 'w', encoding='utf-8').write(s)
     if not RU:
         # dateModified береться з самого lastmod.json, тому в хеш він не входить
-        HASHES[path] = hashlib.sha1(re.sub(r'"dateModified": "[^"]*"', '', s).encode('utf-8')).hexdigest()
+        # 29.11: службове шаблону (версія css, кнопка Telegram, лічильник GA) у хеш не входить — lastmod лише за вмістом
+        _h = re.sub(r'"dateModified": "[^"]*"', '', s)
+        _h = re.sub(r'style\.css\?v=[^"]*', 'style.css', _h)
+        _h = re.sub(r'<a class="tgbar"[^>]*>[^<]*</a>\n', '', _h)
+        _h = re.sub(r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\n<script>window\.dataLayer[^<]*</script>\n', '', _h)
+        _h = _h.replace(TRACK_JS, '')
+        HASHES[path] = hashlib.sha1(_h.encode('utf-8')).hexdigest()
 
 ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": BRAND, "url": SITE + '/', "logo": BASE + "/logo.png", "sameAs": [TG, FH, YT],
        "description": "Готові модулі автоматизації e-commerce для 1С і BAS: оплати, доставка, обмін із сайтом і постачальниками, AI-помічниця." if not RU else "Готовые модули автоматизации e-commerce для 1С и BAS: оплаты, доставка, обмен с сайтом и поставщиками, AI-помощница.",
