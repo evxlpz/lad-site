@@ -1,7 +1,7 @@
 {
  "/": {
   "d": "2026-12-23",
-  "h": "0207ace8b1c9e67f3b2087a6dfcb158367fab0a5"
+  "h": "0bdc7046e501ea2b2cb117cb3985cf95dabe7124"
  },
  "/ai-pomichnytsya-1c/": {
   "d": "2026-11-23",
@@ -14,6 +14,10 @@
  "/chaty-viber-telegram-1c/": {
   "d": "2026-11-23",
   "h": "a18d9e0bef3fd7cfd0f90a91bdf4e9063147e3db"
+ },
+ "/dorobky-internet-mahazynu/": {
+  "d": "2026-12-23",
+  "h": "3bb3837f6b66fe8bf278d6ac9588f0e40e95bed4"
  },
  "/ekvairynh-monobank-1c/": {
   "d": "2026-11-23",
@@ -53,7 +57,7 @@
  },
  "/prohramist-1c-bas/": {
   "d": "2026-12-23",
-  "h": "13c72e99420e3fa5a1fd0244cf42f57126a97ffa"
+  "h": "70645127841717f08622f5856bf166982108c58a"
  },
  "/pryvat24-zalyshky-fop-1c/": {
   "d": "2026-11-23",

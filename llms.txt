@@ -23,6 +23,7 @@
 
 - [Ціни на всі модулі](https://ladtech.com.ua/tsiny/)
 - [Програміст 1С і BAS для інтернет-магазину](https://ladtech.com.ua/prohramist-1c-bas/): 600 грн/год, перша розмова й оцінка безкоштовні
+- [Доробки інтернет-магазину: Laravel, фіди, боти](https://ladtech.com.ua/dorobky-internet-mahazynu/): без 1С, 600 грн/год
 - [Питання й відповіді](https://ladtech.com.ua/pytannia/)
 
 ## Статті
