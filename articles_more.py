@@ -547,7 +547,7 @@ TITLES = {
  'ekvairynh-monobank-plata-by-mono-1c': ('Еквайринг monobank (plata by mono) і 1С', 'Эквайринг monobank (plata by mono) и 1С'),
  'nakladenyy-platizh-nova-poshta-oblik-1c': ('Накладений платіж Нової Пошти: облік у 1С', 'Наложенный платеж Новой Почты: учет в 1С'),
  'avtomatyzatsiia-internet-mahazynu-1c-z-choho-pochaty': ('Автоматизація інтернет-магазину на 1С: з чого почати', 'Автоматизация интернет-магазина на 1С: с чего начать'),
- 'skilky-koshtuie-intehratsiia-1c': ('Скільки коштує інтеграція 1С з банком і сайтом', 'Сколько стоит интеграция 1С с банком и сайтом'),
+ 'skilky-koshtuie-intehratsiia-1c': ('Інтеграція 1С із сайтом і банком: ціна', 'Интеграция 1С с сайтом и банком: цена'),
  'chaty-viber-telegram-v-1c-bez-abonplaty': ('Чати Viber і Telegram у 1С без абонплати', 'Чаты Viber и Telegram в 1С без абонплаты'),
  'marzha-pislia-reklamy-v-1c': ('Чиста маржа після реклами в 1С без таблиць', 'Чистая маржа после рекламы в 1С без таблиц'),
  'oplata-chastynamy-pryvatbank-na-sayti-1c': ('Оплата частинами ПриватБанку на сайті з 1С', 'Оплата частями ПриватБанка на сайте с 1С'),

@@ -7,6 +7,7 @@ from home_extra import HOME, AKA, PRICES, FAQP
 import hashlib
 from urllib.parse import quote
 from articles_claude import module_guide
+from service_page import SERVICE, SLUG as SERV_SLUG, ART as SERV_ART
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://example.com').rstrip('/')
 LANG = sys.argv[2] if len(sys.argv) > 2 else 'uk'
@@ -176,6 +177,8 @@ from overrides import apply as _apply_ov
 M = _apply_ov(M, EXTRA, ARTICLES, 'ru' if RU else 'uk')
 
 e = html.escape
+SV = SERVICE[LANG]
+COST = 'skilky-koshtuie-intehratsiia-1c'   # стаття про вартість: таблиця цін у ній — з M, абзац-мітка [[PRICES]]
 LOGO_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6F26B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h5l3-7 3 14 3-7h2"/></svg>'
 CHECK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5E4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 WARN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4532A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>'
@@ -329,7 +332,7 @@ idx += f'''<main>
 <div class="box"><h3>Доробки під вас</h3><p>Нові функції, звіти, обробки, зміни в модулях. Спершу оцінка — потім робота.</p><b>600 грн/год</b></div>
 <div class="box"><h3>Супровід модулів</h3><p>Банк чи пошта змінили API, оновили платформу — оновлю модуль і все перевірю.</p><b>за годинами</b></div>
 <div class="box"><h3>Сайт і CRM</h3><p>Bitrix, Laravel, інтеграції сайту з обліком, CRM, ботами та розсилками.</p><b>від 600 грн/год</b></div>
-</div></section>
+</div><p class="note"><a href="{SERV_SLUG}/">{SV['home']}</a> · <a href="statti/{COST}/">{SV['cost']}</a></p></section>
 <section class="white" id="how"><div class="wrap sec"><h2 class="h2">Як працюємо</h2><div class="grid4 steps">
 <div><i>01</i><h3>Дзвінок 30 хв</h3><p>Яка у вас система, що болить, що хочете автоматизувати. Безкоштовно.</p></div>
 <div><i>02</i><h3>Демо наживо</h3><p>Показую модуль у роботі через демонстрацію екрана, до покупки.</p></div>
@@ -442,6 +445,16 @@ for m in M:
     s += footer()
     write(path, s)
 
+def price_rows(root, tag='h2'):
+    """Прайс блоками за категоріями, весь рядок клікабельний. Спільний для /tsiny/ і статті про вартість."""
+    gs = list(dict.fromkeys(m['group'] for m in M))
+    return ''.join(f'<div class="pgroup"><{tag} class="pg-h">{e(g)}</{tag}>' + ''.join(
+        f'<a class="prow" href="{root}{m["slug"]}/"><span class="pr-name">{e(m["card"])}</span><span class="pr-short">{e(m["short"])}</span>'
+        f'<span class="pr-price">{e(m["price"])}</span><span class="pr-go" aria-hidden="true">→</span></a>' for m in M if m['group'] == g) + '</div>' for g in gs)
+
+def para(p, root):
+    return f'<div class="plist">{price_rows(root, "h3")}</div>' if p == '[[PRICES]]' else f'<p>{e(p)}</p>'
+
 # ---------- articles ----------
 MB = {m["key"]: m for m in M}
 for a in ARTICLES:
@@ -468,7 +481,7 @@ for a in ARTICLES:
     s = head(at, a["desc"], path, ld, '../../', module=mod["card"])
     s += header('../../', back=True)
     # 20.11: візуальна ієрархія — «Коротко» зверху, нумеровані розділи, картка модуля після 2-го розділу
-    _secs = [f'<section class="asec"><h2><span class="num">{i + 1:02d}</span>{e(h)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) + '</section>' for i, (h, ps) in enumerate(a["body"])]
+    _secs = [f'<section class="asec"><h2><span class="num">{i + 1:02d}</span>{e(h)}</h2>' + ''.join(para(p, '../../') for p in ps) + '</section>' for i, (h, ps) in enumerate(a["body"])]
     _mid = (f'<a class="modcard" href="../../{mod["slug"]}/"><span class="tag">{"Готовий модуль" if not RU else "Готовый модуль"}</span>'
             f'<b>{e(mod["card"])}</b><span class="mc-short">{e(mod["short"])}</span><span class="mc-price">{e(mod["price"])} <small>{"разово" if not RU else "разово"}</small> →</span></a>')
     if len(_secs) > 3:
@@ -483,11 +496,15 @@ for a in ARTICLES:
     rel = sorted((x for x in ARTICLES if x is not a), key=lambda x: (_tier(x), (ARTICLES.index(x) - _ia) % _n))
     relhtml = ''.join(f'<a class="artlink" href="../{x["slug"]}/"><span class="tag">{"Стаття" if not RU else "Статья"}</span><b>{e(x["title"])}</b></a>' for x in rel[:3])
     body += f'<h2>{HX["related"]}</h2><div class="related">{relhtml}</div>'
+    if a['slug'] == SERV_ART:
+        _cta = f'<div class="box lime artcta"><h3>{e(SV["h1"])}</h3><p>{e(SV["rate"])}. {e(SV["box_note"])}</p><a class="btn dark" href="../../{SERV_SLUG}/">{e(SV["home"])}</a></div>'
+    else:
+        _cta = f'<div class="box lime artcta"><h3>Готовий модуль: {e(mod["h1"])}</h3><p>{e(mod["short"])} {e(mod["price"])} разово, встановлення під ключ.</p><a class="btn dark" href="../../{mod["slug"]}/">Детальніше про модуль</a></div>'
     s += f'''<main><article class="wrap sec prose">
 <p class="kicker"><a href="../">Статті</a> · {a["date"][8:10]}.{a["date"][5:7]}.{a["date"][:4]}</p>
 <h1>{e(a["title"])}</h1><p class="lead">{e(a["lead"])}</p>
 {body}
-<div class="box lime artcta"><h3>Готовий модуль: {e(mod["h1"])}</h3><p>{e(mod["short"])} {e(mod["price"])} разово, встановлення під ключ.</p><a class="btn dark" href="../../{mod["slug"]}/">Детальніше про модуль</a></div>
+{_cta}
 </article></main>
 '''
     s += cta('Є схожа задача?', 'Напишіть у Telegram, яка у вас система, — підкажу, як це зробити.')
@@ -518,26 +535,46 @@ ld = {"@context": "https://schema.org", "@graph": [ORG,
         {"@type": "ListItem", "position": 2, "name": PX['crumb'], "item": SITE + '/tsiny/'}]}]}
 s = head(f'{PX["title"]} | {BRAND}', PX['desc'], '/tsiny/', ld, '../')
 s += header('../', back=True)
-# 20.11: ціни — блоки за категоріями, весь рядок клікабельний
-_pg = []
-for _m in M:
-    if _m['group'] not in _pg:
-        _pg.append(_m['group'])
-rows = ''.join(f'<div class="pgroup"><h2 class="pg-h">{e(g)}</h2>' + ''.join(
-    f'<a class="prow" href="../{m["slug"]}/"><span class="pr-name">{e(m["card"])}</span><span class="pr-short">{e(m["short"])}</span>'
-    f'<span class="pr-price">{e(m["price"])}</span><span class="pr-go" aria-hidden="true">→</span></a>' for m in M if m['group'] == g) + '</div>' for g in _pg)
+rows = price_rows('../')
 extra = ''.join(f'<p>{e(t)}</p>' for t in PX['extra'])
 how = ''.join(f'<li>{e(t)}</li>' for t in PX['how'])
 s += f'''<main>
 <section class="wrap hero"><div class="grow"><p class="kicker">{e(PX["crumb"])}</p><h1>{e(PX["h1"])}</h1><p class="lead">{e(PX["lead"])}</p></div></section>
 <section class="wrap sec tight"><div class="plist">{rows}</div></section>
-<section class="wrap sec"><h2 class="h2 sm">{e(PX["extra_h"])}</h2><div class="prose">{extra}</div></section>
+<section class="wrap sec"><h2 class="h2 sm">{e(PX["extra_h"])}</h2><div class="prose">{extra}<p><a href="../{SERV_SLUG}/">{SV["home"]}</a> · <a href="../statti/{COST}/">{SV["cost"]}</a></p></div></section>
 <section class="wrap sec"><h2 class="h2 sm">{e(PX["how_h"])}</h2><ol class="flow">{how}</ol></section>
 </main>
 '''
 s += cta(PX['how_h'], PX['extra'][1])
 s += footer()
 write('/tsiny/', s)
+
+# ---------- послуги програміста (23.12, тест попиту «програміст 1с …») ----------
+path = f'/{SERV_SLUG}/'
+ld = {"@context": "https://schema.org", "@graph": [ORG,
+    {"@type": "Service", "name": SV['h1'], "description": SV['desc'], "url": SITE + path, "areaServed": "UA", "provider": {"@id": BASE + "/#org"},
+     "offers": {"@type": "Offer", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 600, "priceCurrency": "UAH", "unitCode": "HUR"}}},
+    {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SV['faq']]},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE + '/'},
+        {"@type": "ListItem", "position": 2, "name": SV['crumb'], "item": SITE + path}]}]}
+s = head(f'{SV["title"]} | {BRAND}', SV['desc'], path, ld, '../')
+s += header('../', back=True)
+_pr = {m['slug']: m['price'] for m in M}
+_jobs = ''.join(f'<a class="prow" href="../{sl}/"><span class="pr-name">{e(n)}</span><span class="pr-short">{e(p)}</span><span class="pr-price">{e(_pr[sl])}</span><span class="pr-go" aria-hidden="true">→</span></a>' for p, n, sl in SV['jobs'])
+s += f'''<main>
+<section class="wrap hero"><div class="grow"><p class="kicker">{e(SV["crumb"])}</p><h1>{e(SV["h1"])}</h1><p class="lead">{e(SV["lead"])}</p></div>
+<aside class="pricebox"><span class="muted">{e(SV["box"])}</span><b>{e(SV["price"])}</b><span>{e(SV["box_note"])}</span><a class="btn lime" href="{CUR_TG}">{e(SV["btn"])}</a></aside></section>
+<section class="wrap sec tight"><h2 class="h2">{e(SV["jobs_h"])}</h2><div>{_jobs}</div></section>
+<section class="wrap sec"><h2 class="h2">{e(SV["how_h"])}</h2><ol class="flow">{''.join(f'<li>{e(t)}</li>' for t in SV["how"])}</ol></section>
+<section class="wrap sec"><h2 class="h2">{e(SV["safe_h"])}</h2><ul class="list feats">{''.join(f'<li>{CHECK}<span>{e(t)}</span></li>' for t in SV["safe"])}</ul></section>
+<section class="wrap sec"><h2 class="h2">{e(SV["faq_h"])}</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in SV["faq"])}
+<p class="note"><a href="../statti/{_case["slug"]}/">{e(SV["case"])}</a> · <a href="../statti/{COST}/">{e(SV["cost"])}</a><br>{e(SV["more"])}, <a href="../statti/{SERV_ART}/">{e(SV["more_a"])}</a>.</p></section>
+</main>
+'''
+s += cta(SV['cta_h'], SV['cta_t'])
+s += footer()
+write(path, s)
 
 # заглушка зі старого адреси /ceny/ (був доступний кілька хвилин)
 _stub = f'<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><title>{PX["crumb"]} | {BRAND}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE}/tsiny/"><meta http-equiv="refresh" content="0;url={PFX}/tsiny/"></head><body><a href="{PFX}/tsiny/">{PX["crumb"]}</a></body></html>'
@@ -587,7 +624,7 @@ if RU:
     sys.exit(0)
 
 # ---------- sitemap, robots, 404, favicon ----------
-urls = ['/'] + [f'/{m["slug"]}/' for m in M] + ['/tsiny/', '/pytannia/', '/statti/'] + [f'/statti/{a["slug"]}/' for a in ARTICLES]
+urls = ['/'] + [f'/{m["slug"]}/' for m in M] + ['/tsiny/', f'/{SERV_SLUG}/', '/pytannia/', '/statti/'] + [f'/statti/{a["slug"]}/' for a in ARTICLES]
 def alt(u):
     return (f'<xhtml:link rel="alternate" hreflang="uk" href="{BASE}{u}"/><xhtml:link rel="alternate" hreflang="ru" href="{BASE}/ru{u}"/>'
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{u}"/>')
@@ -614,7 +651,7 @@ def llms():
          f'Контакт: {TG} (Telegram @yadhtl). Перша розмова й оцінка безкоштовні, доробки — 600 грн/год.', '', '## Модулі', '']
     for m in M:
         L.append(f'- [{m["h1"]}]({BASE}/{m["slug"]}/): {m["short"]} Ціна {m["price"]}, разово.')
-    L += ['', f'- [Ціни на всі модулі]({BASE}/tsiny/)', f'- [Питання й відповіді]({BASE}/pytannia/)', '', '## Статті', '']
+    L += ['', f'- [Ціни на всі модулі]({BASE}/tsiny/)', f'- [{SV["h1"]}]({BASE}/{SERV_SLUG}/): 600 грн/год, перша розмова й оцінка безкоштовні', f'- [Питання й відповіді]({BASE}/pytannia/)', '', '## Статті', '']
     for a in ARTICLES:
         L.append(f'- [{a["title"]}]({BASE}/statti/{a["slug"]}/): {a["desc"]}')
     L += ['', '## Додатково', '', f'- [Російська версія]({BASE}/ru/)', f'- [Sitemap]({BASE}/sitemap.xml)', '']
@@ -632,7 +669,7 @@ def llms_full():
     for a in ARTICLES:
         L += [f'## {a["title"]}', f'URL: {BASE}/statti/{a["slug"]}/', '', a['lead'], '']
         for h, ps in a['body']:
-            L += [f'### {h}'] + ps + ['']
+            L += [f'### {h}'] + [x for p in ps for x in ([f'- {m["card"]}: {m["price"]}' for m in M] if p == '[[PRICES]]' else [p])] + ['']
         for q, ans in (a.get('faq') or []):
             L += [f'Питання: {q}', f'Відповідь: {ans}', '']
     return '\n'.join(L)

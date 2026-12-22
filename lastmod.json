@@ -1,7 +1,7 @@
 {
  "/": {
   "d": "2026-12-23",
-  "h": "a62a533b4248488056cb75b82d1ec66bbe0003ab"
+  "h": "0207ace8b1c9e67f3b2087a6dfcb158367fab0a5"
  },
  "/ai-pomichnytsya-1c/": {
   "d": "2026-11-23",
@@ -40,8 +40,8 @@
   "h": "22840f1bc6dbb0dbc00264c7d85e8bce17c8cf84"
  },
  "/obmin-saytu-z-1c/": {
-  "d": "2026-11-23",
-  "h": "2fc04cc4786b901a8e4777f520e90a6e75078b87"
+  "d": "2026-12-23",
+  "h": "647f2439ec90ff3f223dd5241c542396db060f4d"
  },
  "/obmin-z-postachalnykom-api-1c/": {
   "d": "2026-11-23",
@@ -50,6 +50,10 @@
  "/oplata-chastynamy-pryvatbank-1c/": {
   "d": "2026-11-23",
   "h": "6ce51521af037eaf4e2b88319e62742011221318"
+ },
+ "/prohramist-1c-bas/": {
+  "d": "2026-12-23",
+  "h": "13c72e99420e3fa5a1fd0244cf42f57126a97ffa"
  },
  "/pryvat24-zalyshky-fop-1c/": {
   "d": "2026-11-23",
@@ -72,8 +76,8 @@
   "h": "e2ae168bc79fd51802a15ee75051f426c8b52d31"
  },
  "/statti/": {
-  "d": "2026-11-23",
-  "h": "78b4d7e62235487ffbf82d5b9a5bd52c152c9f2e"
+  "d": "2026-12-23",
+  "h": "f149322edcd06284c571796889f85d3c78be9b55"
  },
  "/statti/1c-v-khmari-chy-na-svoiemu-serveri-dlia-integratsii/": {
   "d": "2026-11-23",
@@ -104,8 +108,8 @@
   "h": "7526de6c5171dd98aaf6999c6de0a72c4c8685c5"
  },
  "/statti/avtomatyzatsiia-internet-mahazynu-1c-z-choho-pochaty/": {
-  "d": "2026-11-23",
-  "h": "4df109d3459a890fbd2ea4804b9b55e07b3e8669"
+  "d": "2026-12-23",
+  "h": "02b3fd3d360771d849e3c3ea071fcb1b58e915dd"
  },
  "/statti/avtopovidomlennia-klientam-viber-telegram-1c/": {
   "d": "2026-11-23",
@@ -208,8 +212,8 @@
   "h": "68313054ee0c1f76fe0ce542e63315147557c710"
  },
  "/statti/keis-avtomatyzatsiia-internet-mahazynu-1c-unf/": {
-  "d": "2026-11-23",
-  "h": "c526e4b8c507cd1413d4a28b97cb7eb91f153fb8"
+  "d": "2026-12-23",
+  "h": "8721d3fc99d0477859620406d8a2cbcef8affe56"
  },
  "/statti/keis-avtomatyzatsiia-mahazynu-kontaktnykh-linz-1c/": {
   "d": "2026-11-20",
@@ -336,8 +340,8 @@
   "h": "d5fdb7ddce4ee7c02f1a26ad8775951c5924c7c7"
  },
  "/statti/obmin-bitrix-z-1c-typovyy-chy-vlasne-api/": {
-  "d": "2026-11-23",
-  "h": "1f66da647f7a183cbe399c533f2457ebae5e3f78"
+  "d": "2026-12-23",
+  "h": "d1a32c717d17d3d9f0842070ed3a6945713848f4"
  },
  "/statti/obmin-saitu-z-1c-za-rozkladom-chy-odrazu/": {
   "d": "2026-11-23",
@@ -492,8 +496,8 @@
   "h": "817c734d6cc273dcbb69f7a8e67cac9658a089e1"
  },
  "/statti/skilky-koshtuie-intehratsiia-1c/": {
-  "d": "2026-11-23",
-  "h": "a299bbd942ef5b3e2caf4cd0050839af614bc831"
+  "d": "2026-12-23",
+  "h": "43dbf43b25a56fd9d7bf3846d5d5a27bf6739afb"
  },
  "/statti/slovnyk-internet-mahazyn-1c-eqvairynh-nakladenyi-platizh/": {
   "d": "2026-11-23",
@@ -572,8 +576,8 @@
   "h": "1fe6a2b342795d5acb733079bf2949e2a1bdc0af"
  },
  "/statti/yak-vybraty-prohramista-1c-dlia-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "8521ef71d98ecf2c299472b72bde2512f92759ea"
+  "d": "2026-12-23",
+  "h": "f738ef1e21e3d2b727147b492c0be4bb81a6c2c7"
  },
  "/statti/zadachi-menedzheram-v-1c-peredzvonyty/": {
   "d": "2026-11-23",
@@ -613,7 +617,7 @@
  },
  "/tsiny/": {
   "d": "2026-12-23",
-  "h": "6f14b4f12f929a35a907157326add4f8f9e68432"
+  "h": "0adad13ae4b829a37235fce038eb84f40bd5eb9c"
  },
  "/zalyshky-z-1c-na-sayt/": {
   "d": "2026-11-23",
