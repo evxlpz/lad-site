@@ -82,6 +82,7 @@ h3,.card h2{font:500 20px/1.25 Unbounded,sans-serif}
 .ctaband{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:72px;padding-bottom:72px}
 .ctaband>div{flex:1 1 420px;min-width:0}
 .ctaband .h2{margin-bottom:10px}
+.ctanote{margin:14px 0 0;font-size:14px}.ctanote a{color:var(--lime)}
 .foot{background:var(--ink);color:#8A8E96;font-size:13px;border-top:1px solid #2C2F36}
 .foot .wrap{padding-top:24px;padding-bottom:24px}
 .foot a{color:#C6F26B}

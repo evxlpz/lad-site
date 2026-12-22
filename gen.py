@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import EXTRA, ARTICLES
 from home_extra import HOME, AKA, PRICES, FAQP
 import hashlib
+from urllib.parse import quote
 from articles_claude import module_guide
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://example.com').rstrip('/')
@@ -14,6 +15,7 @@ PFX = '/ru' if RU else ''
 SITE = BASE + PFX
 RP = '../' if RU else ''   # глибше на рівень — шлях до спільних файлів (css, шрифти)
 CUR = '/'
+CUR_TG = ''   # посилання на Telegram поточної сторінки, з готовим першим повідомленням (ставить head)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build', 'ru' if RU else '')
 TG = 'https://t.me/yadhtl'
 FH = 'https://freelancehunt.com/freelancer/evxlpz.html'
@@ -178,9 +180,18 @@ LOGO_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="
 CHECK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E5E4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 WARN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B4532A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>'
 
-def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:large,max-snippet:-1', indexable=True):
-    global CUR
+def tg_link(module=None):
+    """23.12: Telegram із чернеткою повідомлення — людині легше почати, а нам видно, який модуль зацікавив."""
+    if RU:
+        t = (f'Здравствуйте! Интересует модуль «{module}».' if module else 'Здравствуйте! Пишу с сайта «Лад».') + '\nМоя система (1С / BAS): \nЧто хочу автоматизировать: '
+    else:
+        t = (f'Вітаю! Цікавить модуль «{module}».' if module else 'Вітаю! Пишу з сайту «Лад».') + '\nМоя система (1С / BAS): \nЩо хочу автоматизувати: '
+    return TG + '?text=' + quote(t)
+
+def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:large,max-snippet:-1', indexable=True, module=None):
+    global CUR, CUR_TG
     CUR = path
+    CUR_TG = tg_link(module)
     url = SITE + path
     root = RP + root if not root.startswith('http') else root
     seo_links = f'''<link rel="canonical" href="{url}">
@@ -217,7 +228,7 @@ def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:lar
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{root}fonts/manrope-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}fonts/unbounded-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}style.css?v=29112026">
+<link rel="stylesheet" href="{root}style.css?v=23122026">
 {ld_tag}{ga_tag}</head>
 <body>
 '''
@@ -228,12 +239,12 @@ def header(root, back=False):
     return f'<header class="wrap top"><a class="logo" href="{root}"><span class="mark">{LOGO_SVG}</span>{BRAND}</a>{nav}</header>\n'
 
 def footer():
-    return f'<footer class="foot"><div class="wrap"><span>© {datetime.date.today().year} {BRAND} · Автоматизація e-commerce · <a href="{SITE}/tsiny/">{'Цены' if RU else 'Ціни'}</a> · <a href="{SITE}/pytannia/">{'Вопросы и ответы' if RU else 'Питання й відповіді'}</a> · <a href="{SITE}/statti/">{'Статьи' if RU else 'Статті'}</a> · <a href="{TG}">Telegram @yadhtl</a> · <a href="{FH}" rel="noopener">{'Отзывы на Freelancehunt' if RU else 'Відгуки на Freelancehunt'}</a> · <a href="{YT}" rel="noopener">{'Видео на YouTube' if RU else 'Відео на YouTube'}</a></span><a class="langlink" href="{(BASE + CUR) if RU else (BASE + '/ru' + (CUR if CUR != '/404.html' else '/'))}" hreflang="{'uk' if RU else 'ru'}">{'Українською' if RU else 'Російською'}</a></div></footer>\n<a class="tgbar" href="{TG}">{'Написать в Telegram' if RU else 'Написати в Telegram'}</a>\n{TRACK_JS if GA else ''}</body>\n</html>\n'
+    return f'<footer class="foot"><div class="wrap"><span>© {datetime.date.today().year} {BRAND} · Автоматизація e-commerce · <a href="{SITE}/tsiny/">{'Цены' if RU else 'Ціни'}</a> · <a href="{SITE}/pytannia/">{'Вопросы и ответы' if RU else 'Питання й відповіді'}</a> · <a href="{SITE}/statti/">{'Статьи' if RU else 'Статті'}</a> · <a href="{CUR_TG}">Telegram @yadhtl</a> · <a href="{FH}" rel="noopener">{'Профиль на Freelancehunt' if RU else 'Профіль на Freelancehunt'}</a> · <a href="{YT}" rel="noopener">{'Видео на YouTube' if RU else 'Відео на YouTube'}</a></span><a class="langlink" href="{(BASE + CUR) if RU else (BASE + '/ru' + (CUR if CUR != '/404.html' else '/'))}" hreflang="{'uk' if RU else 'ru'}">{'Українською' if RU else 'Російською'}</a></div></footer>\n<a class="tgbar" href="{CUR_TG}">{'Написать в Telegram' if RU else 'Написати в Telegram'}</a>\n{TRACK_JS if GA else ''}</body>\n</html>\n'
 
 def cta(title, text):
     return f'''<section class="dark" id="contact"><div class="wrap ctaband">
 <div><h2 class="h2">{title}</h2><p class="muted">{text}</p></div>
-<div class="row"><a class="btn lime" href="{TG}">Написати в Telegram @yadhtl</a><a class="btn ghost" href="{FH}" rel="noopener">Замовити через Freelancehunt (Сейф)</a></div>
+<div><a class="btn lime" href="{CUR_TG}">Написати в Telegram @yadhtl</a><p class="muted ctanote">{'Отвечает сам разработчик. Первый разговор и оценка бесплатны. Можно оформить через' if RU else 'Відповідає сам розробник. Перша розмова й оцінка безкоштовні. Можна оформити через'} <a href="{FH}" rel="noopener">Сейф Freelancehunt</a>{': деньги хранит площадка, пока вы не примете работу.' if RU else ': гроші тримає майданчик, доки ви не приймете роботу.'}</p></div>
 </div></section>\n'''
 
 HASHES = {}
@@ -245,6 +256,15 @@ try:
 except Exception:
     LM = {}
 
+def content_hash(s):
+    """Хеш лише вмісту: без dateModified, версії css, лічильника GA, тексту Telegram-посилань, контактного блоку й підвалу."""
+    h = s.split('<section class="dark" id="contact">')[0]
+    h = re.sub(r'"dateModified": "[^"]*"', '', h)
+    h = re.sub(r'style\.css\?v=[^"]*', 'style.css', h)
+    h = re.sub(r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\n<script>window\.dataLayer[^<]*</script>\n', '', h)
+    h = re.sub(r'(https://t\.me/\w+)\?text=[^"]*', r'\1', h)
+    return hashlib.sha1(h.encode('utf-8')).hexdigest()
+
 def write(path, s):
     full = os.path.join(OUT, path.strip('/'), 'index.html') if path != '/' else os.path.join(OUT, 'index.html')
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -253,14 +273,7 @@ def write(path, s):
             s = s.replace(a, b)
     open(full, 'w', encoding='utf-8').write(s)
     if not RU:
-        # dateModified береться з самого lastmod.json, тому в хеш він не входить
-        # 29.11: службове шаблону (версія css, кнопка Telegram, лічильник GA) у хеш не входить — lastmod лише за вмістом
-        _h = re.sub(r'"dateModified": "[^"]*"', '', s)
-        _h = re.sub(r'style\.css\?v=[^"]*', 'style.css', _h)
-        _h = re.sub(r'<a class="tgbar"[^>]*>[^<]*</a>\n', '', _h)
-        _h = re.sub(r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\n<script>window\.dataLayer[^<]*</script>\n', '', _h)
-        _h = _h.replace(TRACK_JS, '')
-        HASHES[path] = hashlib.sha1(_h.encode('utf-8')).hexdigest()
+        HASHES[path] = content_hash(s)
 
 ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": BRAND, "url": SITE + '/', "logo": BASE + "/logo.png", "sameAs": [TG, FH, YT],
        "description": "Готові модулі автоматизації e-commerce для 1С і BAS: оплати, доставка, обмін із сайтом і постачальниками, AI-помічниця." if not RU else "Готовые модули автоматизации e-commerce для 1С и BAS: оплаты, доставка, обмен с сайтом и поставщиками, AI-помощница.",
@@ -299,8 +312,8 @@ idx += f'''<main>
 <div class="grow"><p class="kicker">Автоматизація e-commerce</p>
 <h1>Модулі для 1С і BAS: оплати, доставка, сайт і облік без ручної роботи</h1>
 <p class="lead">Готові модулі для облікових систем (1С, BAS та інших) і CRM: еквайринг monobank, NovaPay, Нова Пошта, обмін із сайтом і постачальниками, AI-помічниця. Перевірено щодня на реальному інтернет-магазині.</p>
-<div class="row"><a class="btn dark" href="{TG}">Безкоштовна консультація</a><a class="btn ghost" href="#modules">Дивитись модулі</a></div></div>
-<div class="stats"><div class="stat"><b>{len(M)}</b><span>готових модулів</span></div><div class="stat"><b>1 раз</b><span>купуєте — і назавжди ваше</span></div><div class="stat lime wide"><b>600 грн/год</b><span>консультації і доробки під вас</span></div></div>
+<div class="row"><a class="btn dark" href="{CUR_TG}">Безкоштовна консультація</a><a class="btn ghost" href="#modules">Дивитись модулі</a></div></div>
+<div class="stats"><div class="stat"><b>{len(M)}</b><span>готових модулів</span></div><div class="stat"><b>1 раз</b><span>купуєте — і назавжди ваше</span></div><div class="stat lime wide"><b>600 грн/год</b><span>доробки під вас</span></div></div>
 </section>
 <section class="dark"><div class="wrap three">
 <div><h2>Без ручного внесення</h2><p class="muted">Оплати, виписки, ТТН і статуси самі падають в облік.</p></div>
@@ -312,7 +325,7 @@ idx += f'''<main>
 {chips}<div class="cards" id="mcards">{cards}</div>
 <p class="note">Потрібен модуль під іншу облікову систему чи версію — адаптую, оцінка безкоштовна.</p></section>
 <section class="wrap sec" id="services"><h2 class="h2">Послуги</h2><div class="grid4">
-<div class="box lime"><h3>Консультація та оцінка</h3><p>Розбираємо задачу, кажу, що реально зробити, скільки годин і коштів.</p><b>600 грн/год</b></div>
+<div class="box lime"><h3>Перша розмова й оцінка</h3><p>Розбираємо задачу, кажу, що реально зробити, скільки годин і коштів.</p><b>безкоштовно</b></div>
 <div class="box"><h3>Доробки під вас</h3><p>Нові функції, звіти, обробки, зміни в модулях. Спершу оцінка — потім робота.</p><b>600 грн/год</b></div>
 <div class="box"><h3>Супровід модулів</h3><p>Банк чи пошта змінили API, оновили платформу — оновлю модуль і все перевірю.</p><b>за годинами</b></div>
 <div class="box"><h3>Сайт і CRM</h3><p>Bitrix, Laravel, інтеграції сайту з обліком, CRM, ботами та розсилками.</p><b>від 600 грн/год</b></div>
@@ -389,7 +402,7 @@ for m in M:
             {"@type": "ListItem", "position": 2, "name": m["card"], "item": SITE + path}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]}
     mt = f'{m["title"]} | {BRAND}'
-    s = head(mt, m["desc"], path, ld, '../')
+    s = head(mt, m["desc"], path, ld, '../', module=m["card"])
     s += header('../', back=True)
     pains = ''.join(f'<li>{WARN}<span>{e(p)}</span></li>' for p in m["pains"])
     feats = ''.join(f'<li>{CHECK}<span>{e(f)}</span></li>' for f in m["features"])
@@ -409,7 +422,7 @@ for m in M:
     s += f'''<main>
 <section class="wrap hero">
 <div class="grow"><p class="kicker">{e(m["group"])}</p><h1>{e(m["h1"])}</h1><p class="lead">{e(m["lead"])}</p></div>
-<aside class="pricebox"><span class="muted">Разова оплата, модуль ваш назавжди</span><b>{e(m["price"])}</b><span>Встановлення, налаштування, навчання і 30 днів виправлень уже в ціні.</span><a class="btn lime" href="{TG}">Подивитись демо</a></aside>
+<aside class="pricebox"><span class="muted">Разова оплата, модуль ваш назавжди</span><b>{e(m["price"])}</b><span>Встановлення, налаштування, навчання і 30 днів виправлень уже в ціні.</span><a class="btn lime" href="{CUR_TG}">Подивитись демо</a></aside>
 </section>
 {video_html}{AUTOPLAY_JS if HAS_VIDEO else ''}<section class="white"><div class="wrap sec"><h2 class="h2">Що зараз забирає час</h2><ul class="list pains">{pains}</ul></div></section>
 <section class="wrap sec"><h2 class="h2">Що робить модуль</h2><ul class="list feats">{feats}</ul></section>
@@ -452,7 +465,7 @@ for a in ARTICLES:
     at = f'{a["title"]} | {BRAND}'
     if len(at) > 60:
         at = a["title"]
-    s = head(at, a["desc"], path, ld, '../../')
+    s = head(at, a["desc"], path, ld, '../../', module=mod["card"])
     s += header('../../', back=True)
     # 20.11: візуальна ієрархія — «Коротко» зверху, нумеровані розділи, картка модуля після 2-го розділу
     _secs = [f'<section class="asec"><h2><span class="num">{i + 1:02d}</span>{e(h)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) + '</section>' for i, (h, ps) in enumerate(a["body"])]
@@ -598,7 +611,7 @@ open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(nf)
 def llms():
     L = [f'# {BRAND}', '',
          '> Готові модулі (розширення) для 1С:УНФ і BAS Малий бізнес, які автоматизують інтернет-магазин: оплати monobank і NovaPay, Нова Пошта, обмін із сайтом і постачальниками, AI-помічниця в 1С. Разова оплата, встановлення під ключ, 30 днів виправлень. Один розробник від дзвінка до підтримки. Україна.', '',
-         f'Контакт: {TG} (Telegram @yadhtl). Доробки та консультації: 600 грн/год.', '', '## Модулі', '']
+         f'Контакт: {TG} (Telegram @yadhtl). Перша розмова й оцінка безкоштовні, доробки — 600 грн/год.', '', '## Модулі', '']
     for m in M:
         L.append(f'- [{m["h1"]}]({BASE}/{m["slug"]}/): {m["short"]} Ціна {m["price"]}, разово.')
     L += ['', f'- [Ціни на всі модулі]({BASE}/tsiny/)', f'- [Питання й відповіді]({BASE}/pytannia/)', '', '## Статті', '']
