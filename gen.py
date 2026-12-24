@@ -238,7 +238,7 @@ def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:lar
 
 def header(root, back=False):
     nav = (f'<a class="navlink" href="{root}">← Усі модулі</a>' if back else
-           '<nav class="nav"><a href="#modules">Модулі</a><a href="#services">Послуги</a><a href="#how">Як працюємо</a><a href="tsiny/">' + ('Ціни' if not RU else 'Цены') + '</a><a href="statti/">Статті</a><a href="#contact">Контакти</a></nav>')
+           f'<nav class="nav"><a href="{root}#modules">Модулі</a><a href="{root}#services">Послуги</a><a href="{root}#how">Як працюємо</a><a href="{root}tsiny/">' + ('Ціни' if not RU else 'Цены') + f'</a><a href="{root}statti/">Статті</a><a href="{root}#contact">Контакти</a></nav>')
     return f'<header class="wrap top"><a class="logo" href="{root}"><span class="mark">{LOGO_SVG}</span>{BRAND}</a>{nav}</header>\n'
 
 def footer():
