@@ -1,79 +1,83 @@
 {
  "/": {
-  "d": "2026-12-23",
-  "h": "0bdc7046e501ea2b2cb117cb3985cf95dabe7124"
+  "d": "2026-12-26",
+  "h": "8a57a93cd57c45e8c882e15783af5f924d08e1da"
  },
  "/ai-pomichnytsya-1c/": {
-  "d": "2026-11-23",
-  "h": "fe0dc273a3d1013a3ba433878f8084dcf046eda8"
+  "d": "2026-12-26",
+  "h": "d390beeab813ee77c2799a86b8f77127b5527e42"
  },
  "/ceny/": {
   "d": "2026-11-07",
   "h": "b80055fbadd70dcd6fbef5348382152117f74475"
  },
  "/chaty-viber-telegram-1c/": {
-  "d": "2026-11-23",
-  "h": "a18d9e0bef3fd7cfd0f90a91bdf4e9063147e3db"
+  "d": "2026-12-26",
+  "h": "bd4fe48912578c66f59855a71e02c44647d56592"
  },
  "/dorobky-internet-mahazynu/": {
-  "d": "2026-12-23",
-  "h": "3bb3837f6b66fe8bf278d6ac9588f0e40e95bed4"
+  "d": "2026-12-26",
+  "h": "dc32180cbd2c74d703e6066025a740918397ea05"
  },
  "/ekvairynh-monobank-1c/": {
-  "d": "2026-11-23",
-  "h": "d45f24ba396547c70dd990062b06f386956c0ec8"
+  "d": "2026-12-26",
+  "h": "9bbbbb74348d600e4624b281b42bf5fa27fc7775"
  },
  "/groshi-marzha-1c/": {
-  "d": "2026-11-23",
-  "h": "767f6c2f8c32fac2a35410f84b9ed45ab2b18be9"
+  "d": "2026-12-26",
+  "h": "38e7eac86605ea8c736a5b25d622212f17dec1ee"
  },
  "/heneratsiya-kharakterystyk-1c/": {
-  "d": "2026-11-23",
-  "h": "01102cb268e43c7393dbb673fa54dcff2be331b7"
+  "d": "2026-12-26",
+  "h": "b9e4bcc77f201946432b9a0b8f4fd2396e799069"
  },
  "/integratsiya-monopay-1c-bas/": {
   "d": "2026-11-07",
   "h": "8d6b3b8b2d4efe6ab51e3c6cc66bbe0b53d25c65"
  },
  "/nova-poshta-1c/": {
-  "d": "2026-11-23",
-  "h": "543d534b46715e9f11bdd2c7e6709e030c12fc46"
+  "d": "2026-12-26",
+  "h": "d535e60fc9eb283d9633855931f213aa1fd310a9"
  },
  "/novapay-1c/": {
-  "d": "2026-11-23",
-  "h": "22840f1bc6dbb0dbc00264c7d85e8bce17c8cf84"
+  "d": "2026-12-26",
+  "h": "b57eaf7c14d831aabe9745f57e570e26a872a2ba"
  },
  "/obmin-saytu-z-1c/": {
-  "d": "2026-12-23",
-  "h": "647f2439ec90ff3f223dd5241c542396db060f4d"
+  "d": "2026-12-26",
+  "h": "479d0cb34028b7f7472a54b110ad06bb3d11274c"
  },
  "/obmin-z-postachalnykom-api-1c/": {
-  "d": "2026-11-23",
-  "h": "b1f9fcfec436ec4a8161a28ea8fc17f5a755fa2c"
+  "d": "2026-12-26",
+  "h": "209a29a82753add9cf42a3e03742d921b035d2af"
  },
  "/oplata-chastynamy-pryvatbank-1c/": {
-  "d": "2026-11-23",
-  "h": "6ce51521af037eaf4e2b88319e62742011221318"
+  "d": "2026-12-26",
+  "h": "1993c335f0d5f349c06aa574ddeff08794dc4b9d"
+ },
+ "/pidkliuchennia-marketpleisiv/": {
+  "d": "2026-12-26",
+  "h": "cde780585f722b0fc172da674c447aaac057866a"
  },
  "/prohramist-1c-bas/": {
-  "d": "2026-12-23",
-  "h": "70645127841717f08622f5856bf166982108c58a"
+  "d": "2026-12-26",
+  "h": "deb059798504afe09a1f73da3981397edb79cddf"
  },
  "/pryvat24-zalyshky-fop-1c/": {
-  "d": "2026-11-23",
-  "h": "35ab4d80f298753542386f4bce840971aa4ec2f7"
+  "d": "2026-12-26",
+  "h": "80fbc58b74a2ed68e3c463a8947c606adb68995c"
  },
  "/pytannia/": {
-  "d": "2026-11-23",
-  "h": "733d8023369fec77e46d91dd5ba2a338a2f14b9f"
+  "d": "2026-12-26",
+  "h": "f2e184ab3904e390eb9b0dea69c0cd05047f89b4"
  },
  "/robochyy-stil-menedzhera-1c/": {
-  "d": "2026-11-23",
-  "h": "b914f2507652708fad5250c495d8d489e242ad92"
+  "d": "2026-12-26",
+  "h": "40979744ebe545dd5a80084d53ef32c716938e37"
  },
  "/rozpodil-zamovlen-fop-1c/": {
-  "d": "2026-11-23",
-  "h": "c95308c3c0fee45e0435fd75167d6292f985b30a"
+  "d": "2026-12-26",
+  "h": "683961226662919fcf3fa030959162e8da737491"
  },
  "/spovishchennya-viber-telegram-1c/": {
   "d": "2026-11-20",
@@ -84,547 +88,547 @@
   "h": "f149322edcd06284c571796889f85d3c78be9b55"
  },
  "/statti/1c-v-khmari-chy-na-svoiemu-serveri-dlia-integratsii/": {
-  "d": "2026-11-23",
-  "h": "66ea4fe0a290ef1f1125274f5a8334dade6deead"
+  "d": "2026-12-26",
+  "h": "0f4a2a11c13d2ad80e98c41163daf298b539c46e"
  },
  "/statti/adresna-dostavka-kurierom-nova-poshta-1c/": {
-  "d": "2026-11-23",
-  "h": "d5cc7ddff6fe876d077fdb6c01b587fcc9c90dca"
+  "d": "2026-12-26",
+  "h": "b76596e49552eb2956820bb7ae114455818f9608"
  },
  "/statti/ai-pomichnyk-1c-zapyty-do-bazy/": {
-  "d": "2026-11-23",
-  "h": "27cbe74763979be292c8b4c4ec8e341170cd027b"
+  "d": "2026-12-26",
+  "h": "92268f1b930b0c81925491897b137ef4ba6b26c8"
  },
  "/statti/alternatyva-chatbullet-easybusy-chaty-v-1c/": {
-  "d": "2026-11-23",
-  "h": "aeaa948f889c30ee05b2478ac547711fc5b584cb"
+  "d": "2026-12-26",
+  "h": "85232a33b40b5b6a9c3f6f3a6daa36dbb46c7fbd"
  },
  "/statti/api-dlia-telegram-bota-z-1c/": {
-  "d": "2026-11-23",
-  "h": "daccb3180ac8f564bf83de0f5ba07ec87e9cfeba"
+  "d": "2026-12-26",
+  "h": "626a73749b84abe55feee2b9c5633332c5c38725"
  },
  "/statti/api-postachalnyka-dlia-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "dce2a6d0ef9a1114119933608f4f5524ac462a71"
+  "d": "2026-12-26",
+  "h": "98e85766c5afd920dc3db36cf3c7a8f2f6610a08"
  },
  "/statti/avtomatychne-povidomlennia-ttn-kliientu/": {
-  "d": "2026-11-23",
-  "h": "7526de6c5171dd98aaf6999c6de0a72c4c8685c5"
+  "d": "2026-12-26",
+  "h": "3a263fd00b147358d4728ad4330352ece01b88d7"
  },
  "/statti/avtomatyzatsiia-internet-mahazynu-1c-z-choho-pochaty/": {
-  "d": "2026-12-23",
-  "h": "02b3fd3d360771d849e3c3ea071fcb1b58e915dd"
+  "d": "2026-12-26",
+  "h": "8f22ab583ff444902b3c8addc33ec6ae387a14ce"
  },
  "/statti/avtopovidomlennia-klientam-viber-telegram-1c/": {
-  "d": "2026-11-23",
-  "h": "420f1af85183043d8198be3d5f7b51dcfbf62ee7"
+  "d": "2026-12-26",
+  "h": "89f6ab50a7a668c94cc55f77a9a97b84c5afc7a8"
  },
  "/statti/avtovidpovidi-kliientam-shi-u-chatakh/": {
-  "d": "2026-11-23",
-  "h": "d7f68b7e31c599cbfceab53d0e6299dd852c77c5"
+  "d": "2026-12-26",
+  "h": "d73fa93131159969b9d2e0aa4d711798550fbcfe"
  },
  "/statti/avtozamovlennia-postachalnyku-z-1c/": {
-  "d": "2026-11-23",
-  "h": "9e1dea309c03b530c53d79eedcc8a2c5eec96799"
+  "d": "2026-12-26",
+  "h": "782e97970159f626f10a699f9642809ab22f31e8"
  },
  "/statti/bezpeka-shi-v-1c-dani-kliientiv/": {
-  "d": "2026-11-23",
-  "h": "4add595ac7f87a6678b846d6697bb7d3d9ed41bd"
+  "d": "2026-12-26",
+  "h": "f3fc9e216c7980a4d34ddd11e3603670a052d97e"
  },
  "/statti/binotel-ringostat-1c-intehratsiia/": {
-  "d": "2026-11-23",
-  "h": "f57a0e282cd6521d62c261b3026560e55e30248d"
+  "d": "2026-12-26",
+  "h": "fe2314864feb0537e8f5cd87346b307848a3b97a"
  },
  "/statti/chastkova-peredoplata-internet-mahazyn-1c/": {
-  "d": "2026-11-23",
-  "h": "c35d00fbc199ade813df73e93cef3e2f5e43d09b"
+  "d": "2026-12-26",
+  "h": "38cd24c53f565b1ca7fd0ce54771a7ad0d42c94f"
  },
  "/statti/chat-na-saiti-v-1c/": {
-  "d": "2026-11-23",
-  "h": "ad712c980cd0ab7ca60ed0bb818995a78babd997"
+  "d": "2026-12-26",
+  "h": "09a7e8976b247838d39f2c1706d189d5f9e4ac8b"
  },
  "/statti/chatgpt-gemini-claude-v-1c/": {
-  "d": "2026-11-23",
-  "h": "01871aaecc4d57b0a4ec64ca3116c08f2d4f3b98"
+  "d": "2026-12-26",
+  "h": "c0a8eb2f3413fa325ecabf55b30a4def7a11f5b1"
  },
  "/statti/chaty-viber-telegram-v-1c-bez-abonplaty/": {
-  "d": "2026-11-23",
-  "h": "0f1e675980d54ecf541d4146d3ffad0936e58aad"
+  "d": "2026-12-26",
+  "h": "b9b3c5e5127ed18135bd89b345913812103e16d2"
  },
  "/statti/chek-lyst-avtomatyzatsii-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "f674637c93a5f4648e3a71bd7bb0b49d75d4ce1e"
+  "d": "2026-12-26",
+  "h": "dcc168b75fa6b8920c01096345c5e8582f605a24"
  },
  "/statti/crm-dlia-internet-mahazynu-v-1c/": {
-  "d": "2026-11-23",
-  "h": "d4677a05cd5d402db4ea82cbab64e60549a3c0c1"
+  "d": "2026-12-26",
+  "h": "0c1b79ad4cd2dc49afd3d6d08eda89b3a5bf410b"
  },
  "/statti/dovidnyk-viddilen-poshtomativ-nova-poshta-1c/": {
-  "d": "2026-11-23",
-  "h": "24ab525d3f7e8a005370636bfeeb1e57890d1253"
+  "d": "2026-12-26",
+  "h": "009c1fe99c6a403179c90a9aff1aaae87d3837ab"
  },
  "/statti/dropshypinh-oblik-v-1c/": {
-  "d": "2026-11-23",
-  "h": "c794aac1a4e46e6fe0f21298562d325a0afa9b23"
+  "d": "2026-12-26",
+  "h": "0d02d56dd73bc43a7eafc917341d8d75198e468c"
  },
  "/statti/dubli-zamovlen-pry-obmini-saitu-z-1c/": {
-  "d": "2026-11-23",
-  "h": "9c62f95d02aa48c80dbf46190ac801243ac0572b"
+  "d": "2026-12-26",
+  "h": "83a1145afc8cca7058a12454869f1300e714f8d4"
  },
  "/statti/ekvairynh-monobank-bas-rozdrib-ut/": {
-  "d": "2026-11-23",
-  "h": "63c02b32bb323f195a6f60e58e19fab4e61466f6"
+  "d": "2026-12-26",
+  "h": "3e56a6553739f318febbcc4a7897700d39cba6c5"
  },
  "/statti/ekvairynh-monobank-plata-by-mono-1c/": {
-  "d": "2026-11-23",
-  "h": "6ba0eeed7c974f0c17c98e46dee1cc7bb96294ac"
+  "d": "2026-12-26",
+  "h": "80475b38bfa93446ccfa0b1988172301fb324fdc"
  },
  "/statti/fid-dlia-google-merchant-z-1c/": {
-  "d": "2026-11-23",
-  "h": "335080f4f81743fb800f653ff34b035633accb68"
+  "d": "2026-12-26",
+  "h": "26cd1ca3ed797c14a5f08c06d395b186ece07a10"
  },
  "/statti/fiskalnyi-chek-pry-onlain-oplati-1c/": {
-  "d": "2026-11-23",
-  "h": "da69f65aac86455b2dcf9c144a6fe22cdfe2d44c"
+  "d": "2026-12-26",
+  "h": "9349fddf5052ab3fd78877b02f9189b2a1fb5289"
  },
  "/statti/hroshi-na-rakhunkakh-i-kasakh-odyn-ekran-1c/": {
-  "d": "2026-11-23",
-  "h": "fa0797cb65739f69bc36e6b3217067499c87d3d6"
+  "d": "2026-12-26",
+  "h": "380cbda04444a291f4c765d327e3705ed3069365"
  },
  "/statti/hroshi-za-nakladenyi-platizh-ne-pryishly/": {
-  "d": "2026-11-23",
-  "h": "2de3af40ff1e3b05106dabd250b05a7b466e3bc3"
+  "d": "2026-12-26",
+  "h": "b6cef5f4a514c01b3af45712bb285afdf576fe86"
  },
  "/statti/http-servis-1c-dlia-intehratsii/": {
-  "d": "2026-11-23",
-  "h": "ff0443770398ee0664df35211d07833781fc85b2"
+  "d": "2026-12-26",
+  "h": "82fb5a61b1ead9af8e4db334f6f9780c4e0933ef"
  },
  "/statti/instagram-direct-v-1c/": {
-  "d": "2026-11-23",
-  "h": "8711a6997cc9da988e2250e068e54fb31476b3d4"
+  "d": "2026-12-26",
+  "h": "b98224453424e470e567b5d4c2f779dc9fcf4fe6"
  },
  "/statti/intehratsii-bas-malyi-biznes-internet-mahazyn/": {
-  "d": "2026-11-23",
-  "h": "6749fde253ddbf29676f563f7987a15090868906"
+  "d": "2026-12-26",
+  "h": "c2f12edfcf279fa0cfc41952fa5ce613301c7c2f"
  },
  "/statti/istoriia-lystuvannia-z-kliientom-v-kartsi/": {
-  "d": "2026-11-23",
-  "h": "c5fe7a870f15d496d79e7ac17a3b997eb7d097a7"
+  "d": "2026-12-26",
+  "h": "353ffa241498a4593e57a0eb4d2803893835c393"
  },
  "/statti/kasovyi-rozryv-internet-mahazyn/": {
-  "d": "2026-11-23",
-  "h": "68313054ee0c1f76fe0ce542e63315147557c710"
+  "d": "2026-12-26",
+  "h": "7f5eed099349aa9e3a0a25e11acc1ffe1d2ecaf6"
  },
  "/statti/keis-avtomatyzatsiia-internet-mahazynu-1c-unf/": {
-  "d": "2026-12-23",
-  "h": "8721d3fc99d0477859620406d8a2cbcef8affe56"
+  "d": "2026-12-26",
+  "h": "cc9a99e8909d79b5788d20efb845da251041d8b3"
  },
  "/statti/keis-avtomatyzatsiia-mahazynu-kontaktnykh-linz-1c/": {
   "d": "2026-11-20",
   "h": "28f19d4ed7c3b9aac5ad6e261f04767673287206"
  },
  "/statti/kharakterystyky-nomenklatury-1c-unf/": {
-  "d": "2026-11-23",
-  "h": "d835b695c33d2fab71bb190f5e19a1222a6bd812"
+  "d": "2026-12-26",
+  "h": "f513b2455b65c976457321e7eb59a5f566beba83"
  },
  "/statti/kilka-fop-i-bankivski-rakhunky-v-1c/": {
-  "d": "2026-11-23",
-  "h": "ef6e84060a0f39249b75cd70042ec128b35e6a58"
+  "d": "2026-12-26",
+  "h": "213960e419d1f2c748ce191965d784d7c31f801f"
  },
  "/statti/kilka-fop-v-1c-rozpodil-zamovlen/": {
-  "d": "2026-11-23",
-  "h": "764e7f3fc531553a3409d83fe48e537d332eb465"
+  "d": "2026-12-26",
+  "h": "181bc1f2d9fbec3f8031713fc1976be84ea7a86f"
  },
  "/statti/kilka-saitiv-odna-baza-1c/": {
-  "d": "2026-11-23",
-  "h": "97a02509c512927c69601fb12cb35af5ff409f61"
+  "d": "2026-12-26",
+  "h": "be754054494eb2e0c511bc5824a4a822702caed4"
  },
  "/statti/klientska-baza-saitu-i-1c-dubli-kontrahentiv/": {
-  "d": "2026-11-23",
-  "h": "260c9798bc7e934f9329ede4268b059dc7684891"
+  "d": "2026-12-26",
+  "h": "e64fa2619ce5d4fb89401f053a7381887a614cc9"
  },
  "/statti/komisiia-ekvairynhu-v-obliku-1c/": {
-  "d": "2026-11-23",
-  "h": "391dafbbe4c9d1522d65394e2b7e1f3e918a0d79"
+  "d": "2026-12-26",
+  "h": "0e6467fd02061d2fdfb793442a9d7af64caeb441"
  },
  "/statti/komisiia-novapay-yak-vrakhuvaty-v-obliku/": {
-  "d": "2026-11-23",
-  "h": "5a103c34b3cc7f96e737fae5dfd8bf682c922b20"
+  "d": "2026-12-26",
+  "h": "6bd152ac666fdbceb13e88ab74b61db5d39dd7c6"
  },
  "/statti/kontrol-limitiv-fop-v-1c/": {
-  "d": "2026-11-23",
-  "h": "76121e62b2933ad630df068cffff19c79d25d4e4"
+  "d": "2026-12-26",
+  "h": "73a57a154d54aac031d70c1c7d3fdbbf19d6db38"
  },
  "/statti/kontrol-oplaty-nova-poshta-chy-nakladenyi-platizh/": {
-  "d": "2026-11-23",
-  "h": "a08b13d9500f2ce85e480f023318e44be0e68b56"
+  "d": "2026-12-26",
+  "h": "f86c40dae92655f11394e43eca2940f03e2d77f1"
  },
  "/statti/kontrol-tsin-postachalnyka-zminy-zakupivli/": {
-  "d": "2026-11-23",
-  "h": "44416990eda3179e32a12f6048e17da81037621b"
+  "d": "2026-12-26",
+  "h": "5073b73ba042ef82f05fa9cbb8b216ce26e35076"
  },
  "/statti/kpi-menedzheriv-internet-mahazynu-v-1c/": {
-  "d": "2026-11-23",
-  "h": "4c4abe6a1bd7494d53ab2c04dd651378262cd53b"
+  "d": "2026-12-26",
+  "h": "4f16458663ccb60d81351d017dc39de370bb6ddf"
  },
  "/statti/kynutyi-koshyk-nahaduvannia-viber-telegram/": {
-  "d": "2026-11-23",
-  "h": "7a7c3410f32835fc3665599186c50787287b43f7"
+  "d": "2026-12-26",
+  "h": "bfecd76f0864616ae0e8242e2bf361cd5879fed2"
  },
  "/statti/marzha-pislia-reklamy-v-1c/": {
-  "d": "2026-11-23",
-  "h": "68d28dd279956745b70ba364317c1b23acbd8d06"
+  "d": "2026-12-26",
+  "h": "877616a993e9de9969dd6c32212d642b454ba849"
  },
  "/statti/mizhnarodna-dostavka-internet-mahazyn-1c/": {
-  "d": "2026-11-23",
-  "h": "ff14bc02e08d97efe5084cfb205f3b20837fb4f2"
+  "d": "2026-12-26",
+  "h": "1b93ffe51e0df229a8861c5a9184acc0c98bffc6"
  },
  "/statti/nahaduvannia-pro-povtornu-pokupku-1c/": {
-  "d": "2026-11-23",
-  "h": "5b103fcdeef8a2d319401c97055d9c21c0648d16"
+  "d": "2026-12-26",
+  "h": "be6568c23b41802acd79cd73b432caff681e39df"
  },
  "/statti/nakladenyi-platizh-chy-peredoplata-shcho-vyhidnishe/": {
-  "d": "2026-11-23",
-  "h": "f9b69d61b223ff586b2b929ed72e6daed6596466"
+  "d": "2026-12-26",
+  "h": "5ff09c68666493e07fc64c327b1446df6c801e01"
  },
  "/statti/nakladenyy-platizh-nova-poshta-oblik-1c/": {
-  "d": "2026-11-23",
-  "h": "ecb04943862d98fb90ed3bc0a28e8eaef44a79b9"
+  "d": "2026-12-26",
+  "h": "c040c9f9062c68b823f1d84cb79dc0778a7d8c6c"
  },
  "/statti/nazvy-tovariv-dlia-saitu-seo-z-1c/": {
-  "d": "2026-11-23",
-  "h": "833815f333a2ae60561a7e7b88d9e787394a7983"
+  "d": "2026-12-26",
+  "h": "92cdf5fcf676c5aa03d8e5e88e1360518c5cc995"
  },
  "/statti/nevirni-zalyshky-na-saiti-prodaly-toho-choho-nemaie/": {
-  "d": "2026-11-23",
-  "h": "2a88a896b9479920775aa117071ff968b4bb7d71"
+  "d": "2026-12-26",
+  "h": "49b52fa11c77b92f1616cdfd82330ff49eb022e4"
  },
  "/statti/nezabrani-posylky-nakladenyi-platizh-zbytky/": {
-  "d": "2026-11-23",
-  "h": "89b4a4cc79eb39825e429a0ebc2edfb1ba1dd125"
+  "d": "2026-12-26",
+  "h": "1fda3508d8e9e198c6139656a536f2105fe3b96b"
  },
  "/statti/nova-poshta-i-1c-shcho-avtomatyzuvaty/": {
-  "d": "2026-11-23",
-  "h": "fc57f7aa4019f17aa6b3c30e603a0dfcd7696314"
+  "d": "2026-12-26",
+  "h": "ff09d5f6986e8cef0d831272f871f47ff0a88462"
  },
  "/statti/novapay-nakladenyy-platizh-1c/": {
-  "d": "2026-11-23",
-  "h": "bdaba08a1aa6bbf3854f840c1c613a47171b9b65"
+  "d": "2026-12-26",
+  "h": "799045ea0fa52dbfdaa4ecde4919f290e3a1b4ab"
  },
  "/statti/obmin-1c-bas-z-horoshop-prom-opencart-woocommerce/": {
-  "d": "2026-11-23",
-  "h": "3b6715a4ae20c3f264f1c9e3dcb4fb3522ba840e"
+  "d": "2026-12-26",
+  "h": "aefbe4aafae2c41069b93510f64963381400efd3"
  },
  "/statti/obmin-1c-z-epicentrk-marketplace/": {
-  "d": "2026-11-23",
-  "h": "f28bf53f8b189718fdf5a82752be0bf0c9be30e6"
+  "d": "2026-12-26",
+  "h": "bcb4681e04dc2e761b4845e259d57820868e8a0d"
  },
  "/statti/obmin-1c-z-horoshop-detalno/": {
-  "d": "2026-11-23",
-  "h": "a19f76e00ab89a59b54e360a3af6ff8853d616fb"
+  "d": "2026-12-26",
+  "h": "5e9ae1a4c1af63f98cf0586e921f6993622265d4"
  },
  "/statti/obmin-1c-z-opencart/": {
-  "d": "2026-11-23",
-  "h": "533ded043acd6aeb1c2901308994e3e91f595cba"
+  "d": "2026-12-26",
+  "h": "20055d6eed8f501d952ecf218515c9ca3a9fe603"
  },
  "/statti/obmin-1c-z-prom-ua-zamovlennia/": {
-  "d": "2026-11-23",
-  "h": "f29c1a063c11b1d04327b8f29817fe0275666155"
+  "d": "2026-12-26",
+  "h": "c4bc43d08fdf27661701dfdbf02387149040129f"
  },
  "/statti/obmin-1c-z-rozetka-marketplace/": {
-  "d": "2026-11-23",
-  "h": "c36e71ad2b968c2153088743dc907c8bc2d66bfa"
+  "d": "2026-12-26",
+  "h": "6a7e5a63deb47b7fbaa7c780f0481afe3992ce1a"
  },
  "/statti/obmin-1c-z-saitom-na-laravel/": {
-  "d": "2026-11-23",
-  "h": "ff2622117652a614b2616b2d48d1790789d8f520"
+  "d": "2026-12-26",
+  "h": "4349f19d096cf1b1a5aa7a97013272dc74f978e9"
  },
  "/statti/obmin-1c-z-woocommerce/": {
-  "d": "2026-11-23",
-  "h": "d5fdb7ddce4ee7c02f1a26ad8775951c5924c7c7"
+  "d": "2026-12-26",
+  "h": "880c4a2d6a904e5cd7be93189a0acfb042b89bb4"
  },
  "/statti/obmin-bitrix-z-1c-typovyy-chy-vlasne-api/": {
-  "d": "2026-12-23",
-  "h": "d1a32c717d17d3d9f0842070ed3a6945713848f4"
+  "d": "2026-12-26",
+  "h": "037bccd286240e7a41fc9af815415e44d78e1744"
  },
  "/statti/obmin-saitu-z-1c-za-rozkladom-chy-odrazu/": {
-  "d": "2026-11-23",
-  "h": "384a5d86d265d3c68216e61582a8bddfaa12cae5"
+  "d": "2026-12-26",
+  "h": "41335fcbee014962f69d7e3574801617dca1dd30"
  },
  "/statti/obmin-tsin-z-1c-na-sait/": {
-  "d": "2026-11-23",
-  "h": "2ee5cc49c452c7efa7b8d915f7a921cecc6e9395"
+  "d": "2026-12-26",
+  "h": "5658d6834c8575a7ee1c60ebc43b81a1a4aebde3"
  },
  "/statti/onovlennia-1c-zlamalo-dorobky/": {
-  "d": "2026-11-23",
-  "h": "c0e495a348945ababaab164289576645105d7b82"
+  "d": "2026-12-26",
+  "h": "43a40264211caa2106948ac99f7deaa0f15d6cb9"
  },
  "/statti/oplata-chastynamy-pryvatbank-na-sayti-1c/": {
-  "d": "2026-11-23",
-  "h": "b8bb339b1b6b977bd86de689e1cd45e6ad1532f5"
+  "d": "2026-12-26",
+  "h": "a57e9290c1e8b0fe7ea6610abfd67e9ce18ff315"
  },
  "/statti/oplata-chastynamy-yak-pidkliuchyty-na-saiti/": {
-  "d": "2026-11-23",
-  "h": "145e8fad7996e0c2fdd35efbf55f6c77e738d074"
+  "d": "2026-12-26",
+  "h": "0aca554088782ec4a8e1fdef9adb9fd64460abf4"
  },
  "/statti/oplata-kartkoiu-pry-otrymanni-chy-peredoplata/": {
-  "d": "2026-11-23",
-  "h": "a775b7a7ca15b4a4847b8d9cf078b47dff062fa4"
+  "d": "2026-12-26",
+  "h": "77faf323ca0b03b04c249ab79536b39173118692"
  },
  "/statti/oplata-za-qr-kodom-v-1c/": {
-  "d": "2026-11-23",
-  "h": "0706dac5ea39ddf9ac1cc0a7d3ac41a1bf7b3610"
+  "d": "2026-12-26",
+  "h": "619afef6abf252606c961bfcfb9225938fd01b4a"
  },
  "/statti/opysy-tovariv-dlia-internet-mahazynu-z-1c/": {
-  "d": "2026-11-23",
-  "h": "24858dd98939bb2fa48c58d6faf7ce8c63ed8e24"
+  "d": "2026-12-26",
+  "h": "7d300c2806d49a1e6bf2c8ff37796faf6953fa81"
  },
  "/statti/osobystyi-viber-telegram-menedzhera-v-1c/": {
-  "d": "2026-11-23",
-  "h": "f8bbfa02ffd167d56c2bee69153e4772b8f729ae"
+  "d": "2026-12-26",
+  "h": "75aefeef52fdfa079fb06f2d035d5ca481745af1"
  },
  "/statti/peredacha-chatu-mizh-menedzheramy/": {
-  "d": "2026-11-23",
-  "h": "ba49823d8ec08b06efb4818006bc1248b6713721"
+  "d": "2026-12-26",
+  "h": "df8aefdc6bd51a6d4ff9184917ca23ce8f274ae5"
  },
  "/statti/perekhid-z-1c-unf-na-bas-malyi-biznes-dorobky/": {
-  "d": "2026-11-23",
-  "h": "7c87c3aa842b4b668785104ba9174beb22865cda"
+  "d": "2026-12-26",
+  "h": "6347b4e4eead8dc9b11c5ed4197853b55069aa33"
  },
  "/statti/peresort-i-nevirni-zalyshky-inventaryzatsiia/": {
-  "d": "2026-11-23",
-  "h": "c2eb5343a6f16b7b0665c5628452e8869ec88c3e"
+  "d": "2026-12-26",
+  "h": "ddc63f68e29c6dc1c0654a7feeca41a7d2ade024"
  },
  "/statti/pidkliuchennia-monobank-do-1c/": {
-  "d": "2026-11-23",
-  "h": "a7c336c88a56f81ded45df1720a6980af1a58f79"
+  "d": "2026-12-26",
+  "h": "e51ecd5743e99565c39c3cb25ea77a9f9bf2de51"
  },
  "/statti/pokupka-chastynamy-monobank-1c/": {
-  "d": "2026-11-23",
-  "h": "882db11f0cd868295dcd320e9c4c9a101cb47fee"
+  "d": "2026-12-26",
+  "h": "1e85c906f23c15ac9e009cca99d8d54145b362d3"
  },
  "/statti/posylka-na-zberihanni-nahaduvannia-kliientu/": {
-  "d": "2026-11-23",
-  "h": "c9861a95e7822fdadeba4129ff59e7562fc9b500"
+  "d": "2026-12-26",
+  "h": "ae16bd2c8b65e740beeae4e4fffb8a36983beeec"
  },
  "/statti/povernennia-koshtiv-za-kartkoiu-1c/": {
-  "d": "2026-11-23",
-  "h": "14657cb2509ed79eaf90c0855229c765cfbcf143"
+  "d": "2026-12-26",
+  "h": "154b61602e762e848f5c78ce16f3599396409a20"
  },
  "/statti/povernennia-tovaru-postachalnyku-1c/": {
-  "d": "2026-11-23",
-  "h": "92a6133229dce1e67d15ab7ab2bc78978265300b"
+  "d": "2026-12-26",
+  "h": "22a3b9cf76b4a08f4a1a1ed2b89b23d692400c68"
  },
  "/statti/povernennia-tovaru-vid-kliienta-oblik-1c/": {
-  "d": "2026-11-23",
-  "h": "ccfa4453dd8241a158625b848f79c0a08103fe83"
+  "d": "2026-12-26",
+  "h": "56a27292a60aa238d97e8360b9fe58abd4ef91c0"
  },
  "/statti/povidomlennia-pro-oplatu-i-povernennia-kliientu/": {
-  "d": "2026-11-23",
-  "h": "10844007c5f6d86fd0436b08f90c895fad6e7f7f"
+  "d": "2026-12-26",
+  "h": "2684455268639b7fde4d386415a4e706f0308812"
  },
  "/statti/pretenziia-nova-poshta-vtrachena-poshkodzhena-posylka/": {
-  "d": "2026-11-23",
-  "h": "3dfe67c1f10d6e28cbda582e6c3e5a4f79df5a60"
+  "d": "2026-12-26",
+  "h": "7465251b8256d78a2b0a88766aa13e635a8d03d5"
  },
  "/statti/pributok-po-kanalakh-prodazhu-1c/": {
-  "d": "2026-11-23",
-  "h": "4035e45ae51b85080b791b41fd6ea6bdaba15c61"
+  "d": "2026-12-26",
+  "h": "b64b2992418a14ee83efac0d3a47122eed01187c"
  },
  "/statti/promokody-dlia-povernennia-kliientiv/": {
-  "d": "2026-11-23",
-  "h": "ea7037b04d84147e02b30495a95f9d8fd2fa0c53"
+  "d": "2026-12-26",
+  "h": "7a372eee3ee8f8567c45a2d5d9ceba365ff1d52c"
  },
  "/statti/propushcheni-dzvinky-internet-mahazyn-1c/": {
-  "d": "2026-11-23",
-  "h": "fceb11cfa10dbeb4b5c32e0725df31f8cd4633e2"
+  "d": "2026-12-26",
+  "h": "4a9d63e66f72c7f7666cf2b2ff1506bb9747b29f"
  },
  "/statti/prykhidna-nakladna-z-foto-shi-1c/": {
-  "d": "2026-11-23",
-  "h": "132c137c4ec87ecc8b9c38e0068385624022b05a"
+  "d": "2026-12-26",
+  "h": "1cc734730e0acb1ce3dacb92bfdf670277767ceb"
  },
  "/statti/rakhunok-na-oplatu-monobank-za-posylanniam-1c/": {
-  "d": "2026-11-23",
-  "h": "8ff3470d13d3ccb660e768aaf01eff224cf4e3e1"
+  "d": "2026-12-26",
+  "h": "bbc73278cb1fa172ea351e4d38fc552152f5de05"
  },
  "/statti/rezerv-tovaru-pid-zamovlennia-z-saitu/": {
-  "d": "2026-11-23",
-  "h": "5b66b4680821f430b0e90d578ebc978bb42df3e3"
+  "d": "2026-12-26",
+  "h": "f0789f305b0a952bac4ed62f25dea1eac3972b93"
  },
  "/statti/rfm-sehmentatsiia-kliientiv-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "cb8e95b8e72f981c819ec345fda4e82f2c248c64"
+  "d": "2026-12-26",
+  "h": "c344d8b087f4bfc8ac9d205d44647968557cfc47"
  },
  "/statti/robochyy-stil-menedzhera-internet-mahazynu-1c/": {
-  "d": "2026-11-23",
-  "h": "104516e7147406f95fb69eb3848cf1071048f4e6"
+  "d": "2026-12-26",
+  "h": "717c57491c9ada94e9260f694b71549736245e32"
  },
  "/statti/rozpodil-oplat-mizh-fop-avtomatychno/": {
-  "d": "2026-11-23",
-  "h": "96e3502110aa42e1cae970c249471e4a2417e7d5"
+  "d": "2026-12-26",
+  "h": "ba5429d569303094680cded02c8137988efe95ff"
  },
  "/statti/rozpodil-zamovlen-mizh-menedzheramy/": {
-  "d": "2026-11-23",
-  "h": "9edde6779819166290e88cb74a377a3175043aaa"
+  "d": "2026-12-26",
+  "h": "e55178c6b025d2292890a02678ca7433a38bdd50"
  },
  "/statti/rozshyrennia-konfihuratsii-1c-chomu-bezpechnishe/": {
-  "d": "2026-11-23",
-  "h": "1f1af09704ffa7adffddbf01a45a4b3c056f4016"
+  "d": "2026-12-26",
+  "h": "8d378737d57e76beffbed98af8e7cb74729a8f5f"
  },
  "/statti/rozstrochka-dlia-internet-mahazynu-monobank-chy-pryvatbank/": {
-  "d": "2026-11-23",
-  "h": "eb33d8fd79d12a032584f95096ab887ea561e2b7"
+  "d": "2026-12-26",
+  "h": "5cb0c974ed553621d16b41e53dc9df0ef3a97239"
  },
  "/statti/rozsylky-po-bazi-kliientiv-1c-viber-telegram/": {
-  "d": "2026-11-23",
-  "h": "14348f8705be2deb16ad34469dae448c196a642e"
+  "d": "2026-12-26",
+  "h": "63e07d0a1b2600686e160e517ebcf00a180aa103"
  },
  "/statti/shablony-vidpovidei-menedzheriv-v-chatakh/": {
-  "d": "2026-11-23",
-  "h": "0e870547ed19762616d7012902c931a3d546327d"
+  "d": "2026-12-26",
+  "h": "f8e62d17f3d442938bc00b9cdfe95e59de4e2f0a"
  },
  "/statti/shchodennyi-zvit-vlasnyka-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "9067992dd0a04432da5881a75caa06f0618f089d"
+  "d": "2026-12-26",
+  "h": "f000ac95d8b459324c4202615b13465cd1e9bd96"
  },
  "/statti/shi-pidbir-analohiv-tovaru/": {
-  "d": "2026-11-23",
-  "h": "6bd550e8087eb9244fbc0b6022b7f00f6375ab8c"
+  "d": "2026-12-26",
+  "h": "be22cf1caf6f1686e69ea3062289ee39494d8b8c"
  },
  "/statti/shi-v-1c-dlia-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "791ba80ddbbc80777557041ae6759ee25e6f738f"
+  "d": "2026-12-26",
+  "h": "db20371f6c4579a06d0dbb9d026cb0f72301d469"
  },
  "/statti/shi-zapyty-do-bazy-bez-prohramista/": {
-  "d": "2026-11-23",
-  "h": "817c734d6cc273dcbb69f7a8e67cac9658a089e1"
+  "d": "2026-12-26",
+  "h": "ea39e7e7306610870310d6bba8c0fc3465691a51"
  },
  "/statti/skilky-koshtuie-intehratsiia-1c/": {
-  "d": "2026-12-23",
-  "h": "43dbf43b25a56fd9d7bf3846d5d5a27bf6739afb"
+  "d": "2026-12-26",
+  "h": "e8fccfc488767e43bc42db170a1938763d7c71e3"
  },
  "/statti/slovnyk-internet-mahazyn-1c-eqvairynh-nakladenyi-platizh/": {
-  "d": "2026-11-23",
-  "h": "c1a835b7294123cd2cd514c477683872a91b2d37"
+  "d": "2026-12-26",
+  "h": "0cf738ef42e3329b68df6590f9ada4fa3e6e9a30"
  },
  "/statti/sms-chy-viber-chy-telegram-povidomlennia-kliientam/": {
-  "d": "2026-11-23",
-  "h": "13207089720ecdec1b925a4898d325c206b6c281"
+  "d": "2026-12-26",
+  "h": "9300eafab74225327e47acfb75128764f9b70dce"
  },
  "/statti/sobivartist-i-marzha-internet-mahazynu-1c/": {
-  "d": "2026-11-23",
-  "h": "67259064babda3549daabe3bda44aa0a592556e9"
+  "d": "2026-12-26",
+  "h": "afef893c48fbf196eeee28efac3ce9e871106f2a"
  },
  "/statti/statusy-zamovlen-kliientu-avtomatychno/": {
-  "d": "2026-11-23",
-  "h": "c25075c60eb5bb63faac656b08f1830aba22e717"
+  "d": "2026-12-26",
+  "h": "b3cab4e7e418103ffc683855c38b2166fd857e97"
  },
  "/statti/stvorennia-ttn-nova-poshta-z-1c/": {
-  "d": "2026-11-23",
-  "h": "f876485d2a79831c2d9ebb6d28a9bd37bd346508"
+  "d": "2026-12-26",
+  "h": "10f3aeb3f29672e46eca73c59c979a37dcfe2f38"
  },
  "/statti/telegram-bot-dlia-internet-mahazynu-z-1c/": {
-  "d": "2026-11-23",
-  "h": "269948fa28213337946163da9d00702eccd57398"
+  "d": "2026-12-26",
+  "h": "0d6c8911f6bd4d2749ead4589473e1797e8154d5"
  },
  "/statti/typovi-pomylky-avtomatyzatsii-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "a8364d5487510190073aa96e647c7ff14fdd3752"
+  "d": "2026-12-26",
+  "h": "cd3fdf483486a1e8fd77fb49168f10d284f4e327"
  },
  "/statti/typovyi-obmin-bitrix-1c-pomylky/": {
-  "d": "2026-11-23",
-  "h": "4d20327b9308d245a27291a856fdba4e11298198"
+  "d": "2026-12-26",
+  "h": "3e77f59d93203213a69fd10eb539bafd7b86a3aa"
  },
  "/statti/ukrposhta-meest-1c-intehratsiia/": {
-  "d": "2026-11-23",
-  "h": "98ba3c9621177aa157b28b8d596024886cfb11da"
+  "d": "2026-12-26",
+  "h": "1f62453d902b41f33462a4fb7845c2ab0483f136"
  },
  "/statti/upravlinskyi-oblik-internet-mahazynu-1c/": {
-  "d": "2026-11-23",
-  "h": "251f921790435457b5fab89f6edf2a06368fb3aa"
+  "d": "2026-12-26",
+  "h": "9958528c159c5a34b545923ad4a7696ecc0c3b57"
  },
  "/statti/varianty-tovaru-rozmir-kolir-1c-masovo/": {
-  "d": "2026-11-23",
-  "h": "be198bd9345d98ac01f7ecd8a4816fe00fbbeabc"
+  "d": "2026-12-26",
+  "h": "639558aea0cfcb247bd8682849ad390da450073b"
  },
  "/statti/vebkhuk-statusu-oplaty-monobank-1c/": {
-  "d": "2026-11-23",
-  "h": "a0a27de16d549c37d5a6619e3efd7644734e723d"
+  "d": "2026-12-26",
+  "h": "633bd82525b5e40a68fb32fe1413ffe6727ab317"
  },
  "/statti/viber-bot-dlia-internet-mahazynu/": {
-  "d": "2026-11-23",
-  "h": "3a5a8d19e3285ac9ed4fcf02d7b286d11c3d0fe7"
+  "d": "2026-12-26",
+  "h": "55662ef4ad9dbcc59ba59d8b6ffa8e6ef9b83150"
  },
  "/statti/viddilennia-chy-poshtomat-shcho-proponuvaty-kliientu/": {
-  "d": "2026-11-23",
-  "h": "5d35f1f624ad377ee3b1c1bac2992c960a9a12e9"
+  "d": "2026-12-26",
+  "h": "8591402c90d77d1d167fa6409094a5a66fd0f855"
  },
  "/statti/vidhuky-pro-tovary-cherez-bota/": {
-  "d": "2026-11-23",
-  "h": "3dd19a58ebd5c5b23418815a7d6796d53c6d4c5e"
+  "d": "2026-12-26",
+  "h": "f4358a6b3e85ceef8b2f9362cfa3801688f4dd8f"
  },
  "/statti/vidpravka-rakhunku-i-ttn-u-chat/": {
-  "d": "2026-11-23",
-  "h": "f2860e0fc5eb3d714cfa8c68e3726b94b0b61e39"
+  "d": "2026-12-26",
+  "h": "76828844a26ef886838db6d1be0fb0cef77e3188"
  },
  "/statti/vidstezhennia-statusiv-posylok-v-1c/": {
-  "d": "2026-11-23",
-  "h": "2d07a8f51a5fc56d1366293062326a6367f7f495"
+  "d": "2026-12-26",
+  "h": "88cd0d163442cc6ad5e4b46152c746efb4d80460"
  },
  "/statti/vytraty-z-foto-cheka-v-1c/": {
-  "d": "2026-11-23",
-  "h": "ed3ede1e1124ccebce98791e0326d9f662cc6186"
+  "d": "2026-12-26",
+  "h": "125a5ac7c5b9cb006e5b38e6870f4ce753fbacb1"
  },
  "/statti/whatsapp-business-v-1c/": {
-  "d": "2026-11-23",
-  "h": "1fe6a2b342795d5acb733079bf2949e2a1bdc0af"
+  "d": "2026-12-26",
+  "h": "2338c818e0940c6618258f74fa4e73f796ecdb47"
  },
  "/statti/yak-vybraty-prohramista-1c-dlia-internet-mahazynu/": {
-  "d": "2026-12-23",
-  "h": "f738ef1e21e3d2b727147b492c0be4bb81a6c2c7"
+  "d": "2026-12-26",
+  "h": "733ab57b3406b23352c504671a9ca80fcb13f44e"
  },
  "/statti/zadachi-menedzheram-v-1c-peredzvonyty/": {
-  "d": "2026-11-23",
-  "h": "c5c4e265ec4ee66a2c99ac763b2a20cbe7518b8e"
+  "d": "2026-12-26",
+  "h": "5a237aab43132c4a3e59632cc8311ff74c79a8d2"
  },
  "/statti/zakriplennia-postachalnyka-za-fop/": {
-  "d": "2026-11-23",
-  "h": "794e58a387c680d1959a9ccc76d832a7e834a245"
+  "d": "2026-12-26",
+  "h": "ac54c01089a75377e366716f047a96f34ba4ef9c"
  },
  "/statti/zalyshky-postachalnyka-na-saiti/": {
-  "d": "2026-11-23",
-  "h": "8346e6e3caefa1568b4ebffbd9f7b662a0a5ea87"
+  "d": "2026-12-26",
+  "h": "75d95666b9775eac872d55970c9f1e1a51633091"
  },
  "/statti/zalyshky-pryvat24-po-vsikh-fop-1c/": {
-  "d": "2026-11-23",
-  "h": "5fc93e0b22e1933cf0922ea194e4cc5030f707b7"
+  "d": "2026-12-26",
+  "h": "dc5e98d910e1c8faa33164995b5c425a00544fb7"
  },
  "/statti/zalyshky-z-1c-na-sayt-bez-ruchnoi-roboty/": {
-  "d": "2026-11-23",
-  "h": "f44b4550b92001da301fd8ede4b3e9c1df5f2468"
+  "d": "2026-12-26",
+  "h": "b9f09b306705cd07df0b3af36d84fd2fe6f8cc1b"
  },
  "/statti/zavantazhennia-prais-lysta-postachalnyka-v-1c/": {
-  "d": "2026-11-23",
-  "h": "da143c1a3de1ff723c07ce8870a0dcceafe3a350"
+  "d": "2026-12-26",
+  "h": "72e6f3d36ff952d6019beaaa6599465a7244f4c7"
  },
  "/statti/zistavlennia-nomenklatury-postachalnyka-1c/": {
-  "d": "2026-11-23",
-  "h": "28543619ab52f21106da7466a07ea9672eb8eef7"
+  "d": "2026-12-26",
+  "h": "186f0fe9567c9055f4a1643411bbb5a24cbde91a"
  },
  "/statti/zvirka-nakladenoho-platezhu-1c/": {
-  "d": "2026-11-23",
-  "h": "5de2963131a04bde829dfa2623b71cb215668d73"
+  "d": "2026-12-26",
+  "h": "b6fd62631131c90e552f3429b57e91d91dfd6fa2"
  },
  "/statti/zvit-po-skasovanykh-zamovlenniakh/": {
-  "d": "2026-11-23",
-  "h": "f1853ebb2248e4e7c486c586ab1ca537aa7f73aa"
+  "d": "2026-12-26",
+  "h": "805836a3b404ce1c6fc331ff75f91f42123afa39"
  },
  "/tsiny/": {
-  "d": "2026-12-23",
-  "h": "0adad13ae4b829a37235fce038eb84f40bd5eb9c"
+  "d": "2026-12-26",
+  "h": "f70dd1cbc315b8e5500c0a6eff52d7d3fedb134d"
  },
  "/zalyshky-z-1c-na-sayt/": {
-  "d": "2026-11-23",
-  "h": "fbb2258f94cfcaf02739d72bbcdf2dd2aa247ef8"
+  "d": "2026-12-26",
+  "h": "dc07f77e5709a8e8f9975408ac728e0fd97341fa"
  }
 }

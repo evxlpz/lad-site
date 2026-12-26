@@ -1,0 +1,31 @@
+# Кінець акції: 1 березня 01:05 за Києвом збирає сайт заново. prices.py сам бачить, що строк минув, і повертає звичайні ціни.
+name: promo-end
+on:
+  schedule:
+    - cron: '5 23 28 2 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python gen.py https://ladtech.com.ua uk
+          python gen.py https://ladtech.com.ua ru
+          cp -r build/. .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Акція закінчилась: звичайні ціни'
+          git push
+          # коміт від GITHUB_TOKEN сам не запускає збірку Pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
