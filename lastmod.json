@@ -45,7 +45,7 @@
  },
  "/obmin-saytu-z-1c/": {
   "d": "2026-12-26",
-  "h": "479d0cb34028b7f7472a54b110ad06bb3d11274c"
+  "h": "8b8e8e3c3c43b5c789d041abdf686090504fd209"
  },
  "/obmin-z-postachalnykom-api-1c/": {
   "d": "2026-12-26",
@@ -57,7 +57,7 @@
  },
  "/pidkliuchennia-marketpleisiv/": {
   "d": "2026-12-26",
-  "h": "cde780585f722b0fc172da674c447aaac057866a"
+  "h": "9bd9407d9f764cfd74ba3a64509e7d46f436411a"
  },
  "/prohramist-1c-bas/": {
   "d": "2026-12-26",
@@ -84,8 +84,8 @@
   "h": "e2ae168bc79fd51802a15ee75051f426c8b52d31"
  },
  "/statti/": {
-  "d": "2026-12-23",
-  "h": "f149322edcd06284c571796889f85d3c78be9b55"
+  "d": "2026-12-26",
+  "h": "fae4d59cee99666b5970d7d9299080cb0e28a3f1"
  },
  "/statti/1c-v-khmari-chy-na-svoiemu-serveri-dlia-integratsii/": {
   "d": "2026-12-26",
@@ -209,7 +209,7 @@
  },
  "/statti/intehratsii-bas-malyi-biznes-internet-mahazyn/": {
   "d": "2026-12-26",
-  "h": "c2f12edfcf279fa0cfc41952fa5ce613301c7c2f"
+  "h": "9ae8f8074b1f0911ad634ce5f473a980899ba46d"
  },
  "/statti/istoriia-lystuvannia-z-kliientom-v-kartsi/": {
   "d": "2026-12-26",
@@ -317,7 +317,7 @@
  },
  "/statti/obmin-1c-bas-z-horoshop-prom-opencart-woocommerce/": {
   "d": "2026-12-26",
-  "h": "aefbe4aafae2c41069b93510f64963381400efd3"
+  "h": "55873e4332983093419f422c2e6e265d4a2352e4"
  },
  "/statti/obmin-1c-z-epicentrk-marketplace/": {
   "d": "2026-12-26",
@@ -325,15 +325,15 @@
  },
  "/statti/obmin-1c-z-horoshop-detalno/": {
   "d": "2026-12-26",
-  "h": "5e9ae1a4c1af63f98cf0586e921f6993622265d4"
+  "h": "81049b11f0e2fa48abfcb78529bbce0c586ece5f"
  },
  "/statti/obmin-1c-z-opencart/": {
   "d": "2026-12-26",
-  "h": "20055d6eed8f501d952ecf218515c9ca3a9fe603"
+  "h": "3d12e7664979a294c440f97be283fe6ab119a1a4"
  },
  "/statti/obmin-1c-z-prom-ua-zamovlennia/": {
   "d": "2026-12-26",
-  "h": "c4bc43d08fdf27661701dfdbf02387149040129f"
+  "h": "ee86031e0e318edcd10472355ef2b3fabc944b82"
  },
  "/statti/obmin-1c-z-rozetka-marketplace/": {
   "d": "2026-12-26",
@@ -361,7 +361,7 @@
  },
  "/statti/onovlennia-1c-zlamalo-dorobky/": {
   "d": "2026-12-26",
-  "h": "43a40264211caa2106948ac99f7deaa0f15d6cb9"
+  "h": "ac349fe5f2c390a0a5df65b6f835811b150a4c88"
  },
  "/statti/oplata-chastynamy-pryvatbank-na-sayti-1c/": {
   "d": "2026-12-26",
@@ -393,7 +393,7 @@
  },
  "/statti/perekhid-z-1c-unf-na-bas-malyi-biznes-dorobky/": {
   "d": "2026-12-26",
-  "h": "6347b4e4eead8dc9b11c5ed4197853b55069aa33"
+  "h": "abe3a1c3b036df6deb174fc3b60cf9499b888948"
  },
  "/statti/peresort-i-nevirni-zalyshky-inventaryzatsiia/": {
   "d": "2026-12-26",
@@ -473,7 +473,7 @@
  },
  "/statti/rozshyrennia-konfihuratsii-1c-chomu-bezpechnishe/": {
   "d": "2026-12-26",
-  "h": "8d378737d57e76beffbed98af8e7cb74729a8f5f"
+  "h": "868e0858140e1b4cc2a2922d5745fba74f0ed095"
  },
  "/statti/rozstrochka-dlia-internet-mahazynu-monobank-chy-pryvatbank/": {
   "d": "2026-12-26",
@@ -509,7 +509,7 @@
  },
  "/statti/slovnyk-internet-mahazyn-1c-eqvairynh-nakladenyi-platizh/": {
   "d": "2026-12-26",
-  "h": "0cf738ef42e3329b68df6590f9ada4fa3e6e9a30"
+  "h": "61b3af99447d1f29daa62c8e03b390e97212b5d9"
  },
  "/statti/sms-chy-viber-chy-telegram-povidomlennia-kliientam/": {
   "d": "2026-12-26",
@@ -533,7 +533,7 @@
  },
  "/statti/typovi-pomylky-avtomatyzatsii-internet-mahazynu/": {
   "d": "2026-12-26",
-  "h": "cd3fdf483486a1e8fd77fb49168f10d284f4e327"
+  "h": "c3093727a61ff5503f3ba5f894843e4eac537c8c"
  },
  "/statti/typovyi-obmin-bitrix-1c-pomylky/": {
   "d": "2026-12-26",

@@ -478,6 +478,8 @@ def price_rows(root, tag='h2'):
         f'<span class="pr-price">{price_html(m)}</span><span class="pr-go" aria-hidden="true">→</span></a>' for m in M if m['group'] == g) + '</div>' for g in gs)
 
 def para(p, root):
+    if p == '[[TG]]':   # кнопка заявки посеред статті
+        return f'<p><a class="btn dark" href="{CUR_TG}">' + ('Узнать точную цену' if RU else 'Дізнатися точну ціну') + '</a></p>'
     return f'<div class="plist">{price_rows(root, "h3")}</div>' if p == '[[PRICES]]' else f'<p>{e(p)}</p>'
 
 # ---------- articles ----------
@@ -609,7 +611,7 @@ service_page(SHOP_SLUG, SH, [(SH['does_h'], feats(SH['does'])), (SH['exp_h'], fe
     f'<p class="note"><a href="../{MARKET_SLUG}/">{e(MK["home"])}</a> · <a href="../{SERV_SLUG}/">{e(SV["home"])}</a></p>')
 _plat = '<div>' + ''.join(f'<div class="prow"><span class="pr-name">{e(n)}</span><span class="pr-short">{e(t)}</span></div>' for n, t in MK['plat']) + f'</div><p class="note">{e(MK["plat_note"])}</p>'
 _marts = [a for a in ARTICLES if a['slug'] in MARKET_ARTS]
-service_page(MARKET_SLUG, MK, [(MK['does_h'], feats(MK['does'])), (MK['plat_h'], _plat), (MK['sys_h'], feats(MK['sys'])), (MK['trap_h'], feats(MK['trap']))],
+service_page(MARKET_SLUG, MK, [(MK['feed_h'], feats(MK['feed'])), (MK['does_h'], feats(MK['does'])), (MK['plat_h'], _plat), (MK['sys_h'], feats(MK['sys'])), (MK['trap_h'], feats(MK['trap']))],
     '<p class="note">' + ' · '.join(f'<a href="../statti/{a["slug"]}/">{e(a["title"])}</a>' for a in _marts) + '</p>', hourly=False)
 
 # заглушка зі старого адреси /ceny/ (був доступний кілька хвилин)
@@ -708,7 +710,7 @@ def llms_full():
     for a in ARTICLES:
         L += [f'## {a["title"]}', f'URL: {BASE}/statti/{a["slug"]}/', '', a['lead'], '']
         for h, ps in a['body']:
-            L += [f'### {h}'] + [x for p in ps for x in ([f'- {m["card"]}: {m["price"]}' for m in M] if p == '[[PRICES]]' else [p])] + ['']
+            L += [f'### {h}'] + [x for p in ps for x in ([f'- {m["card"]}: {m["price"]}' for m in M] if p == '[[PRICES]]' else [] if p == '[[TG]]' else [p])] + ['']
         for q, ans in (a.get('faq') or []):
             L += [f'Питання: {q}', f'Відповідь: {ans}', '']
     return '\n'.join(L)
