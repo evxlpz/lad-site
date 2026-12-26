@@ -6,7 +6,7 @@ import datetime, os, re
 BASE_PRICE = {
     'monopay': (6500, False), 'novapay': (5900, False), 'privat': (4500, False), 'novaposhta': (4500, False),
     'hub': (15000, True), 'stock': (6000, False), 'supplier': (9000, True), 'generator': (6000, False),
-    'fop': (9000, False), 'desk': (15900, False), 'ai': (30000, True), 'chats': (25000, True),
+    'fop': (9000, False), 'desk': (18000, False), 'ai': (30000, True), 'chats': (25000, True),
     'finance': (10000, False), 'parts': (7000, False),
 }
 

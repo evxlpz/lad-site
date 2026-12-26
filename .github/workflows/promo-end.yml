@@ -3,6 +3,7 @@ name: promo-end
 on:
   schedule:
     - cron: '5 23 28 2 *'
+    - cron: '5 6 1-4 3 *'   # запасні спроби: GitHub інколи пропускає запуск за розкладом
   workflow_dispatch:
 permissions:
   contents: write
