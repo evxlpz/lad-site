@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Привід: кому написати сьогодні</title>
+<meta name="claude:search" content="Інструмент для ФОП і малого бізнесу: з того, що вже є (відправлення, таблиця, список), знаходить клієнтів і привід написати кожному сьогодні. 75 видів справ, 9 приводів, готові тексти, підрахунок заробленого. Жовта сторінка з паперовим чеком. CRM, повторні продажі, повернення клієнтів.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;900&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd02e;--ink:#17130c;--red:#d9291a;--line:#e4dfd3;--mut:#6a6253;--soft:#fff6d6}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:0 18px}h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(28px,5.2vw,44px)}h3{font-size:20px;letter-spacing:-.015em}p{margin:0}section{padding:54px 0}
+button,input,select,textarea{font:inherit;color:inherit}button,.btn{min-height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:transparent;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}
+.pri{background:var(--ink);color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px}.lk{border:0;padding:0;min-height:0;text-decoration:underline;display:inline;text-align:inherit}
+input[type=search],input[type=text],select,textarea{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:10px 12px;width:100%;min-height:46px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}.mu{color:var(--mut)}a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="land">
+<style>
+.hero{background:var(--y);padding:0 0 60px;overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}.logo{font-weight:900;font-size:24px;letter-spacing:-.05em;text-decoration:none}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px 56px;align-items:start;padding-top:18px}
+.hero h1{font-size:clamp(38px,9.4vw,76px);max-width:12ch}.hero .ld{font-size:18px;max-width:46ch;margin:14px 0 22px}
+#bz{font-size:18px;min-height:56px}.sug{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}.sug button{min-height:44px;padding:0 13px;font-size:15px;font-weight:500}.sug button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rc{background:#fff;padding:24px 20px 34px;font:15px/1.4 "PT Mono",ui-monospace,monospace;filter:drop-shadow(0 14px 18px #8a680055);width:100%;max-width:410px;justify-self:center;transform:rotate(1.4deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.rcw{overflow:hidden;padding:0 8px 26px}.rcw.go .rc{animation:pr .9s cubic-bezier(.2,.7,.3,1)}@keyframes pr{from{transform:rotate(0) translateY(-92%)}}
+.rc .c{text-align:center}.rc hr{border:0;border-top:2px dashed #b9b2a2;margin:12px 0}.rc .l{display:flex;justify-content:space-between;gap:10px}.rc .l span:last-child{white-space:nowrap}.rc .q{color:var(--red)}.rc .tt{font-size:22px;font-weight:700}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}.rc{transform:none}}
+</style>
+<header class="hero"><div class="w">
+ <div class="bar"><span class="logo">Привід</span><button data-go="tool">Відкрити інструмент</button></div>
+ <div class="hg"><div>
+  <h1>Наступний продаж уже є у вашому списку</h1>
+  <p class="ld">«Привід» бере тих, хто колись купував або питав ціну, і щодня каже, кому написати, чому саме сьогодні і що саме.</p>
+  <label for="bz" style="font-weight:700;display:block;margin-bottom:6px">Чим займаєтесь?</label>
+  <input type="search" id="bz" placeholder="Манікюр, торти, шини, ремонт…" autocomplete="off">
+  <div class="sug" id="sug"></div>
+  <div class="row"><button class="pri" data-go="tool" data-up="1">Спробувати на своїх клієнтах</button><button data-go="tool">Подивитись приклад</button></div>
+ </div>
+ <div class="rcw" id="rcw" aria-live="polite"><div class="rc" id="rc"></div></div></div>
+</div></header>
+
+<style>.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 30px;margin-top:28px}.src p{margin-top:6px}.src svg{width:44px;height:44px;margin-bottom:10px}</style>
+<section><div class="w"><h2>Нічого не треба впроваджувати</h2><p style="font-size:18px;max-width:58ch;margin-top:12px">Ні карток лояльності, ні CRM, ні чекати пів року, поки збереться база. Вона у вас уже є.</p>
+<div class="src" id="srcs"></div></div></section>
+
+<style>#why{background:var(--ink);color:#fff}.rs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px;margin-top:26px}.rs div{border-top:2px solid #4a4436;padding:16px 0 18px}.rs h3{color:var(--y)}.rs p{margin-top:4px;color:#e9e3d3}.rs div.on h3::after{content:"  ваш";color:#fff;font-size:14px;letter-spacing:0;background:var(--red);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:2px}</style>
+<section id="why"><div class="w"><h2>Писати «є новинки» ніхто не любить. Потрібен привід</h2><p id="whyn" style="font-size:18px;max-width:58ch;margin-top:12px"></p><div class="rs" id="rs"></div></div></section>
+
+<style>.vs{width:100%;border-collapse:collapse;margin-top:24px}.vs td,.vs th{border-top:2px solid var(--line);padding:13px 10px 13px 0;text-align:left;vertical-align:top}.vs th{font-weight:700}.vs .us{background:var(--soft);padding-left:12px;font-weight:700}
+@media(max-width:700px){.vs thead{display:none}.vs tr{display:grid;border-top:2px solid var(--ink);padding:12px 0}.vs td,.vs th{border:0;padding:3px 0}.vs td::before{content:attr(data-l) ": ";font-weight:500;color:var(--mut)}.vs .us{padding:6px 10px;border-radius:8px}}</style>
+<section><div class="w"><h2>Чим це не схоже на решту</h2><table class="vs"><thead><tr><th></th><th>Картка лояльності</th><th>CRM</th><th class="us">Привід</th></tr></thead><tbody id="vs"></tbody></table></div></section>
+
+<style>#price{background:var(--soft)}.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}.pl>div{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}.pl .big{font-size:42px;font-weight:900;letter-spacing:-.05em;line-height:1}.pl .m{background:var(--y)}.pl button{margin-top:auto}</style>
+<section id="price"><div class="w"><h2 id="prh"></h2><p id="prn" style="font-size:18px;margin-top:12px;max-width:60ch"></p><div class="pl" id="pl"></div></div></section>
+
+<style>.fq details{border-top:2px solid var(--line);padding:4px 0}.fq details:last-child{border-bottom:2px solid var(--line)}.fq summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0}.fq p{max-width:68ch;padding-bottom:14px}</style>
+<section><div class="w"><h2>Що питають</h2><div class="fq" id="fq" style="margin-top:20px"></div></div></section>
+<section style="background:var(--y)"><div class="w"><h2 style="max-width:16ch">Перевірте на своєму списку за дві хвилини</h2><div class="row" style="margin-top:20px"><button class="pri" data-go="tool" data-up="1">Спробувати на своїх клієнтах</button></div></div></section>
+</div>
+
+<div id="tool" hidden>
+<style>
+.tb{background:var(--y);padding-bottom:20px}.tb h1{font-size:clamp(30px,7.4vw,54px);max-width:18ch;margin:6px 0 8px}.tb .row button{min-height:44px;padding:0 13px;font-size:15px}
+.msg{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin-top:14px;font-weight:500}
+#map{background:var(--soft);border-bottom:2px solid var(--ink);padding:26px 0}#cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}#cols label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.card{border:2px solid var(--ink);border-radius:16px;padding:20px;margin-top:18px}.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:7px;padding:3px 10px;margin-bottom:10px}.card .t{font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.15}.card .x{background:var(--soft);border-radius:10px;padding:12px 14px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.card .row button,.card .row .btn{flex:1 1 128px;padding:0 6px;font-size:15px}.pg{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:14px}.pg i{display:block;height:100%;background:var(--red)}
+.why em,.wy em{font-style:normal;color:var(--red);font-weight:700}
+#mon{background:var(--ink);color:#fff}#sum{font-size:clamp(46px,12.5vw,104px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--y);margin:12px 0}input[type=range]{width:100%;accent-color:var(--y);height:44px}
+.lv{display:grid;gap:14px;margin:26px 0 20px}.lv button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lv button:focus-visible{outline:3px solid var(--y)}.lv i{grid-column:1/3;display:block;height:16px;background:var(--y);border-radius:0 6px 6px 0;min-width:4px}.lv b{font-weight:900}
+#fact{border-top:2px solid #4a4436;padding-top:18px;margin-top:14px;max-width:68ch}#fact b{color:var(--y);font-size:23px;font-weight:900}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 14px}.tabs button{flex:none;border-color:var(--line);padding:0 14px}.tabs button[aria-pressed=true]{background:var(--y);border-color:var(--ink)}.tabs b{margin-left:7px;font-weight:900}
+.cl{border-top:2px solid var(--line);padding:15px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}.cl.done{opacity:.5}.nm{font-weight:700}.nm span{font-weight:500;color:var(--mut);margin-left:8px;white-space:nowrap}.wy{font-size:15px;color:var(--mut)}.do{display:flex;gap:8px;grid-column:2;grid-row:1/3}.do button{padding:0 12px;font-size:15px}
+@media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr)}.do{grid-column:1;grid-row:auto;margin-top:6px}.nm span{display:block;margin:0}}
+.pf{display:grid;gap:14px;margin:20px 0}.pf div{display:grid;gap:4px}.pf i{display:block;height:44px;border-radius:0 10px 10px 0;background:var(--line);min-width:3px}.pf .a i{background:var(--red)}.pf b{font-size:21px;font-weight:900}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:14px}.st label{font-weight:700;font-size:15px;display:grid;gap:5px;align-content:start}.ck{display:flex;gap:10px;align-items:flex-start;margin-top:14px}.ck input{width:24px;height:24px;flex:none;accent-color:var(--ink)}
+#set summary{font-weight:900;font-size:22px;cursor:pointer;padding:8px 0}
+#fb{background:var(--y)}#fb fieldset{border:0;padding:0;margin:20px 0 0}#fb legend{font-weight:900;font-size:19px;padding:0;margin-bottom:10px}.op{display:flex;flex-wrap:wrap;gap:8px}.op label{cursor:pointer}.op input{position:absolute;opacity:0}.op span{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:2px solid var(--ink);border-radius:10px;font-weight:700}.op input:checked+span{background:var(--ink);color:#fff}.op input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<header class="tb"><div class="w"><div class="bar"><button class="logo lk" data-go="land" style="text-decoration:none">Привід</button><span id="stt" style="font-weight:500;font-size:14px;text-align:right"></span></div>
+ <h1 id="h1"></h1><p id="sub" style="max-width:60ch;margin-bottom:16px"></p>
+ <div class="row"><button class="pri" id="pick">Завантажити файл</button><button id="pasteb">Вставити список</button><button id="chb"></button><button id="forget" hidden>Стерти мої дані</button></div>
+ <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xls" multiple hidden>
+ <div id="chw" hidden style="margin-top:14px"><input type="search" id="bz2" placeholder="Знайти свою справу" autocomplete="off"><div class="sug" id="sug2" style="margin-bottom:0"></div></div>
+ <div id="pastew" hidden style="margin-top:14px"><textarea id="paste" rows="5" aria-label="Список клієнтів" placeholder="Скопіюйте з Excel або Google Таблиць рядки разом із шапкою: дата, клієнт, телефон, що купив, сума"></textarea><button class="pri" id="pgo" style="margin-top:8px">Далі</button></div>
+ <div class="msg" id="msg" role="status" hidden></div><p style="font-size:14px;font-weight:500;margin-top:12px">Файл не покидає ваш пристрій. Треба лише дата і клієнт, решта за бажанням. <button class="lk" id="tplb">Взяти шаблон</button></p></div></header>
+<div id="map" hidden><div class="w"><h2>Перевірте стовпці</h2><p id="mapn" style="margin-top:6px"></p><div id="cols"></div><div class="row"><button class="pri" id="go">Знайти приводи</button><button id="nogo">Скасувати</button></div></div></div>
+<section id="td" style="padding:40px 0"><div class="w"><h2>На сьогодні</h2><p id="tdn" style="margin-top:8px"></p><div class="pg"><i id="pgi"></i></div><div class="card" id="card"></div><p id="blk" class="mu" style="margin-top:14px;max-width:66ch"></p></div></section>
+<section id="mon"><div class="w"><h2 id="mh"></h2><div id="sum"></div><p id="sumn" style="max-width:62ch"></p><div class="lv" id="lev"></div>
+<label style="display:block;font-weight:700"><span id="rl"></span><input type="range" id="rate" min="1" max="40" value="8"></label><label style="display:block;margin-top:6px;font-weight:700"><span id="ml"></span><input type="range" id="marg" min="5" max="95" step="5" value="30"></label><div id="fact"></div></div></section>
+<section id="all"><div class="w"><h2>Усі приводи</h2><div class="tabs" id="tabs"></div><input type="search" id="find" placeholder="Ім’я, телефон або товар" aria-label="Пошук"><div id="list" style="margin-top:14px"></div><div class="row" style="margin-top:18px"><button id="more">Показати ще</button><button id="exp">Зберегти список</button></div></div></section>
+<section id="prf" style="background:var(--soft)"><div class="w"><h2 id="bh"></h2><p id="bt" style="max-width:66ch;margin-top:12px"></p><div class="pf" id="bars"></div><p class="mu" style="max-width:70ch">Частина цих людей прийшла б і без повідомлення. Скільки додали саме повідомлення, рахується в блоці з грошима.</p></div></section>
+<section id="set" style="padding:28px 0"><div class="w"><details><summary>Налаштування</summary><div class="st"><label>Повідомлень на день<select id="sD"><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select></label><label>Плановий строк, днів<input type="text" inputmode="numeric" id="sT" placeholder="наприклад 365"></label><label>Згода клієнтів<select id="sC"></select></label></div>
+<label style="display:block;font-weight:700;margin-top:16px">Текст для приводу<select id="sR" style="margin:5px 0 8px"></select><textarea id="tpl" rows="3" style="font-weight:500"></textarea></label><p class="mu" style="font-size:14px">{товар}, {далі} та {ім’я} підставляться самі.</p>
+<label class="ck"><input type="checkbox" id="ctl"><span>Чесний замір: кожному п’ятому не писати й порівняти. Так видно, скільки грошей принесли саме повідомлення.</span></label></details></div></section>
+<section id="fb"><div class="w"><h2>Що виправити?</h2><fieldset><legend>Наскільки корисно?</legend><div class="op" id="q1"></div></fieldset><fieldset><legend>Що завадило?</legend><div class="op" id="q2"></div></fieldset><fieldset><legend>Скільки платили б на місяць?</legend><div class="op" id="q3"></div></fieldset>
+<label style="display:block;margin-top:20px;font-weight:900;font-size:19px">Своїми словами<textarea id="ft" rows="3" maxlength="1200" style="margin-top:8px;font-weight:500;font-size:16px"></textarea></label><div class="row" style="margin-top:16px"><a class="btn pri" id="fs" href="https://t.me/yadhtl" target="_blank" rel="noopener">Надіслати в Telegram</a><button id="fcp">Скопіювати відгук</button></div></div></section>
+</div>
+<script>// Ядро «Повтору»: коли клієнт купить знову. Без сервера, усе рахується в браузері.
+(function (root) {
+  const DAY = 864e5;
+  const median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+  // Крива «ще не повернувся»: Каплан — Маєр. obs = [{t, d}], d = 1 — купив знову, 0 — поки чекаємо
+  function km(obs) {
+    const s = [...obs].sort((a, b) => a.t - b.t || b.d - a.d); let n = s.length, S = 1; const ts = [], ss = [];
+    for (let i = 0; i < s.length;) { const t = s[i].t; let d = 0, c = 0; while (i < s.length && s[i].t === t) { d += s[i].d; c++; i++; } if (d) { S *= 1 - d / n; ts.push(t); ss.push(S); } n -= c; }
+    return t => { let lo = 0, hi = ts.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ts[m] <= t) lo = m + 1; else hi = m; } return lo ? ss[lo - 1] : 1; };
+  }
+  const cond = (S, a, b) => { const s = S(a); return s > 0.004 ? Math.max(0, (s - S(b)) / s) : 0; };
+
+  // rows: {c: клієнт, t: мс дати, p: товар, q: кількість, s: сума, name, phone}
+  const quant = (a, q) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+  const DEF = { merge: 4, H: 30, late: 1.25, lost: 3, w: 1, trend: 0 };
+
+  function clients(rows, now, cfg = DEF) {
+    const by = new Map();
+    for (const r of rows) { if (r.t > now) continue; let c = by.get(r.c); if (!c) by.set(r.c, c = { id: r.c, name: '', phone: '', rows: [] }); c.rows.push(r); if (r.name) c.name = r.name; if (r.phone) c.phone = r.phone; if (r.ok != null) c.ok = r.ok; }
+    const out = [];
+    for (const c of by.values()) {
+      c.rows.sort((a, b) => a.t - b.t); c.orders = [];
+      // кілька документів поспіль — це одна покупка
+      for (const r of c.rows) { let o = c.orders[c.orders.length - 1]; if (!o || r.t - o.t > cfg.merge * DAY) c.orders.push(o = { t: r.t, s: 0, items: new Map() }); o.s += r.s || 0; if (r.p) { const it = o.items.get(r.p) || { q: 0, s: 0 }; it.q += r.q || 1; it.s += r.s || 0; o.items.set(r.p, it); } }
+      delete c.rows; const n = c.orders.length;
+      for (const o of c.orders) o.main = [...o.items].sort((a, b) => b[1].s - a[1].s || b[1].q - a[1].q)[0]?.[0] || '';
+      c.gaps = c.orders.slice(1).map((o, i) => (o.t - c.orders[i].t) / DAY);
+      c.last = c.orders[n - 1]; c.total = c.orders.reduce((a, o) => a + o.s, 0); c.avg = c.total / n; c.main = c.last.main; c.n = n;
+      // чек просів: дві останні покупки проти звичних
+      if (n >= 5) { const old = c.orders.slice(0, -2).slice(-8).reduce((a, o, _, x) => a + o.s / x.length, 0), nw = (c.orders[n - 1].s + c.orders[n - 2].s) / 2; c.drop = old > 0 && nw < old * .6 ? old - nw : 0; c.old = old; c.nw = nw; } else c.drop = 0;
+      out.push(c);
+    }
+    return out;
+  }
+
+  function train(cl, now, cfg = DEF) {
+    const all = cl.flatMap(c => c.gaps), prior = median(all) || 60, first = [], rep = [], prod = new Map(), us = [];
+    const pace = g => { const m = median(g), v = cfg.trend && g.length > 2 ? (m + median(g.slice(-3))) / 2 : m; return Math.max(.5, (v * g.length + prior * cfg.w) / (g.length + cfg.w)); };
+    for (const c of cl) c.orders.forEach((o, i) => {
+      const nx = c.orders[i + 1], t = ((nx ? nx.t : now) - o.t) / DAY, ob = { t, d: nx ? 1 : 0 };
+      if (i === 0) first.push(ob); else { const u = t / pace(c.gaps.slice(0, i)); rep.push({ t: u, d: ob.d }); if (nx) us.push(u); }
+      if (o.main) { if (!prod.has(o.main)) prod.set(o.main, []); prod.get(o.main).push(ob); }
+    });
+    const items = new Map();
+    for (const [p, ob] of prod) { const g = ob.filter(x => x.d).map(x => x.t); items.set(p, { n: ob.length, back: g.length, med: median(g) }); }
+    { const z = new Map(); for (const c of cl) for (const o of c.orders) for (const [p, i] of o.items) { const x = z.get(p) || [0, 0]; x[0] += i.s; x[1]++; z.set(p, x); } for (const [p, x] of z) { const i = items.get(p); if (i) i.avg = x[0] / x[1]; else items.set(p, { n: 0, back: 0, med: 0, avg: x[0] / x[1] }); } }
+    return { prior, pace, us, first: km(first), rep: km(rep.length > 20 ? rep : first.map(x => ({ t: x.t / prior, d: x.d }))), items, firstObs: first };
+  }
+
+  function score(cl, m, now, cfg = DEF) {
+    const H = cfg.H;
+    for (const c of cl) {
+      const e = (now - c.last.t) / DAY; c.e = e;
+      if (c.gaps.length) { c.pace = m.pace(c.gaps); c.p = cond(m.rep, e / c.pace, (e + H) / c.pace); }
+      else { const it = m.items.get(c.main); c.pace = it && it.back >= 12 ? it.med : m.prior; c.p = cond(m.first, e, e + H); }
+      const u = e / c.pace; c.u = u; c.due = c.last.t + c.pace * DAY; c.ev = c.p * (c.avg || 1);
+      c.st = u < .75 ? 'early' : u < cfg.late ? 'now' : u < cfg.lost ? 'late' : 'lost';
+    }
+    return cl;
+  }
+
+  // Правила під конкретний бізнес: виводимо з ритму самих даних. user — те, що людина задала руками
+  function tune(rows, now, user = {}) {
+    // на великих базах правила підбираємо на частині клієнтів, рахуємо потім усіх
+    const ids = new Set(rows.map(r => r.c)); if (ids.size > 5000) { const keep = new Set([...ids].filter((_, i) => i % Math.ceil(ids.size / 4000) === 0)); rows = rows.filter(r => keep.has(r.c)); }
+    let med = median(clients(rows, now, { ...DEF, merge: .5 }).flatMap(c => c.gaps)) || 45;
+    const cfg = { ...DEF, merge: med < 14 ? .5 : 4 };
+    if (user.merge != null) cfg.merge = user.merge;
+    const cl = clients(rows, now, cfg); med = median(cl.flatMap(c => c.gaps)) || 45;
+    cfg.H = [7, 14, 30, 60, 90, 180].reduce((a, h) => Math.abs(Math.log(h / (med * .5))) < Math.abs(Math.log(a / (med * .5))) ? h : a, 30);
+    if (user.H) cfg.H = user.H;
+    // варіанти обираємо на старших місяцях, а звітуємо на новіших — інакше сама себе хвалила б
+    let from = 6; const probe = backtest(rows, now, cfg, 6, 0);
+    if (probe && probe.res.length >= 4) { from = Math.ceil(probe.res.length / 2); let best = -1; for (const v of [{ w: 1, trend: 0 }, { w: 1, trend: 1 }, { w: 3, trend: 0 }, { w: 3, trend: 1 }]) { const b = backtest(rows, now, { ...cfg, ...v }, 6, from); if (b && b.hit > best) { best = b.hit; Object.assign(cfg, v); } } }
+    const m = train(cl, now, cfg), cl2 = (x, a, b) => Math.min(b, Math.max(a, x));
+    if (m.us.length > 40) { cfg.late = +cl2(quant(m.us, .7), 1.15, 1.6).toFixed(2); cfg.lost = +cl2(quant(m.us, .95), 2, 4).toFixed(2); }
+    if (user.late) cfg.late = user.late; if (user.lost) cfg.lost = Math.max(user.lost, cfg.late + .2);
+    return { cfg, med, bt: backtest(rows, now, cfg, from, 0) };
+  }
+
+  // Чесна перевірка: стаємо в минуле, називаємо людей, дивимось, хто справді повернувся.
+  // Беремо відрізки з from-го по (to+1)-й від кінця
+  function backtest(rows, end, cfg = DEF, from = 6, to = 0, share = .1) {
+    const res = [], H = cfg.H; let start = Infinity; for (const r of rows) if (r.t < start) start = r.t;
+    for (let f = from; f > to; f--) {
+      const cut = end - f * H * DAY; if (cut - start < Math.max(45, 3 * H) * DAY) continue;
+      const cl = clients(rows, cut, cfg); if (cl.length < 40) continue; score(cl, train(cl, cut, cfg), cut, cfg);
+      const b = new Set(); for (const r of rows) if (r.t > cut && r.t <= cut + H * DAY) b.add(r.c);
+      const N = Math.max(10, Math.round(cl.length * share)), top = [...cl].sort((a, b) => b.p - a.p).slice(0, N), hit = a => a.reduce((s, c) => s + b.has(c.id), 0);
+      res.push({ cut, all: cl.length, back: hit(cl), N, hit: hit(top), exp: top.reduce((a, c) => a + c.p, 0) });
+    }
+    const sum = k => res.reduce((a, r) => a + r[k], 0);
+    return res.length ? { res, N: sum('N'), hit: sum('hit'), exp: sum('exp'), all: sum('all'), back: sum('back'), base: sum('back') / sum('all') } : null;
+  }
+
+  // П'ять показників, однакових для будь-якого бізнесу
+  function health(cl, m, now, cfg) {
+    const ripe = cl.filter(c => (now - c.orders[0].t) / DAY > m.prior * cfg.late), second = ripe.length ? ripe.filter(c => c.n > 1).length / ripe.length : 0;
+    const tot = cl.reduce((a, c) => a + c.total, 0), reg = cl.filter(c => c.n > 1).reduce((a, c) => a + c.total, 0), k = Math.max(1, Math.round(cl.length * .1)), top = [...cl].sort((a, b) => b.total - a.total).slice(0, k).reduce((a, c) => a + c.total, 0);
+    const late = cl.filter(c => c.n > 1 && (c.st === 'late' || c.st === 'lost')), one = cl.filter(c => c.n === 1 && c.u >= .75 && c.u < cfg.lost), dr = cl.filter(c => c.drop && c.st !== 'lost'), s = (a, f) => a.reduce((x, c) => x + f(c), 0);
+    return { second, ripe: ripe.length, pace: m.prior, reg: tot ? reg / tot : 0, top: tot ? top / tot : 0, topN: k, money: tot > 0, late: { n: late.length, s: s(late, c => c.avg) }, one: { n: one.length, s: s(one, c => c.avg) }, drop: { n: dr.length, s: s(dr, c => c.drop) } };
+  }
+  // Приводи написати. leads — ті, з ким не домовились. Кожному клієнту — один найсильніший привід
+  function reasons(cl, leads, m, now, cfg, w, term) {
+    const out = [], D = DAY, seq = new Map(), firsts = cl.filter(c => c.n > 1);
+    // що беруть після чого
+    for (const c of firsts) for (let i = 0; i + 1 < c.orders.length; i++) { const a = c.orders[i].main; for (const b of c.orders[i + 1].items.keys()) if (a && b && a !== b) { if (!seq.has(a)) seq.set(a, new Map()); const x = seq.get(a); x.set(b, (x.get(b) || 0) + 1); } }
+    const follow = a => { const x = seq.get(a); if (!x) return null; const [b, n] = [...x].sort((p, q) => q[1] - p[1])[0]; return n >= 4 ? b : null; };
+    // як часто річниця справді повторюється в цих даних
+    let ye = 0, yh = 0; for (const c of cl) for (const o of c.orders) if (now - o.t > 400 * D) { ye++; if (c.orders.some(z => z.t - o.t > 335 * D && z.t - o.t < 395 * D)) yh++; }
+    const yp = ye >= 30 ? yh / ye : null;
+    for (const c of cl) {
+      const e = c.e, a = c.avg || 0, add = (k, base, p, x) => { if (w[k]) cand.push({ c, k, base, p, r: w[k] * (p == null ? .12 : p) * (base || 1), ...x }); }, cand = [];
+      if (c.n > 1 && (c.st === 'now' || c.st === 'late')) add('cyc', a, c.p, {});
+      if (c.n > 1 && c.st === 'lost' && c.u < 12) add('lost', a, c.p, {});
+      if (c.drop && c.st !== 'lost') add('drop', c.drop, .2, {});
+      if (term) { const left = term - e; if (left > -45 && left < 21) add('term', a, null, { left: Math.round(left) }); }
+      if (e > 60) { const o = c.orders.find(o => { const d = (now - o.t) / D; return d > 344 && d < 362; }); if (o) add('year', o.s, yp, { o }); }
+      if (e > 6 && e < 120) { const b = follow(c.main); if (b && !c.orders.some(o => o.items.has(b))) add('next', m.items.get(b)?.avg || a, .1, { b }); }
+      if (e >= 3 && e <= 14) add('care', 0, null, { r0: a * .05 });
+      if (c.n === 1 && e > 45 && e < 400) add('refer', 0, null, { r0: a * .03 });
+      for (const x of cand) if (x.r0 != null) x.r = x.r0 * w[x.k];
+      cand.sort((p, q) => q.r - p.r); if (cand[0]) out.push(cand[0]);
+    }
+    const have = new Set(cl.filter(c => c.e < 60).map(c => c.id));
+    for (const l of leads) { const e = (now - l.t) / D; if (e >= 1 && e < 90 && !have.has(l.c) && w.lead) out.push({ c: { id: l.c, name: l.name, phone: l.phone, main: l.p, avg: l.s, n: 0, e, last: { t: l.t }, ok: l.ok }, k: 'lead', base: l.s, p: null, r: w.lead * .2 * (l.s || 1) * (e < 30 ? 1 : .5) }); }
+    // черга: цінні першими, але без десятка однакових приводів поспіль; кожен п'ятий — відгук чи рекомендація
+    const pool = {}; for (const x of out.sort((a, b) => b.r - a.r)) (pool[x.k] = pool[x.k] || []).push(x);
+    const used = {}, res = [], soc = ['care', 'refer'], every = (w.care || 0) >= 1 ? 3 : 5; const pickBest = ks => { let b = null; for (const k of ks) if (pool[k]?.length) { const s = pool[k][0].r / (1 + (used[k] || 0) * .7); if (!b || s > b[0]) b = [s, k]; } if (!b) return false; used[b[1]] = (used[b[1]] || 0) + 1; res.push(pool[b[1]].shift()); return true; };
+    const main = Object.keys(pool).filter(k => !soc.includes(k)); for (let i = 1; res.length < out.length; i++) { if (i % every === 0 ? !(pickBest(soc) || pickBest(main)) : !(pickBest(main) || pickBest(soc))) break; }
+    return res;
+  }
+  root.Povtor = { DAY, median, km, clients, train, score, tune, backtest, health, reasons, DEF };
+})(typeof module !== 'undefined' ? module.exports : window);
+</script>
+<script>// Бізнеси: назва | група | модель | слова | товари «назва:днів до наступного разу:ціна»
+(function(root){
+const B=`Зоотовари, корм|Торгівля|A|shop|Корм для котів, 2 кг:30:620;Корм для собак, 12 кг:46:2350;Наповнювач, 10 л:24:340
+Косметика|Торгівля|A|shop|Крем для обличчя:62:780;Шампунь:48:420;Сироватка:75:1150
+Кава й чай|Торгівля|A|shop|Кава в зернах, 1 кг:27:890;Чай листовий:50:340;Капсули, 50 шт.:24:620
+Вітаміни, спортпит|Торгівля|A|shop|Протеїн, 1 кг:34:1450;Омега-3:60:590;Вітамін D:90:320
+Побутова хімія|Торгівля|A|shop|Гель для прання, 5 л:55:480;Таблетки для посуду:62:690;Набір для прибирання:80:540
+Дитячі товари|Торгівля|A|shop|Підгузки, пачка:16:720;Суміш:12:560;Серветки:21:180
+Фільтри для води|Торгівля|A|shop|Картридж:92:450;Комплект картриджів:180:1300
+Рукоділля, тканини|Торгівля|A|shop|Пряжа:40:520;Тканина, відріз:55:780;Фурнітура:45:260
+Фермерські продукти|Торгівля|A|shop|Сир домашній:8:240;Мед, 1 л:75:380;Яйця, 30 шт.:11:190
+Одяг|Торгівля|I|shop|Куртка:210:4300;Джинси:140:1900;Футболка:85:700
+Взуття|Торгівля|I|shop|Кросівки:170:2900;Черевики:300:3800;Засіб для догляду:120:290
+Білизна, шкарпетки|Торгівля|I|shop|Комплект білизни:120:1100;Шкарпетки, 5 пар:95:390;Піжама:200:1500
+Техніка, гаджети|Торгівля|I|shop|Смартфон:500:15900;Чохол і скло:150:650;Навушники:260:2400
+Товари для дому|Торгівля|I|shop|Постіль:240:2100;Посуд, набір:200:1700;Рушники:180:690
+Спорттовари|Торгівля|I|shop|Килимок:220:850;Гантелі:300:1900;Форма:150:1600
+Інструменти|Торгівля|I|shop|Шурупокрут:400:3900;Набір бітів:120:420;Диски:70:380
+Книги|Торгівля|I|shop|Роман:70:420;Дитяча книга:60:380;Комікс:55:460
+Автозапчастини|Торгівля|C|shop|Олива й фільтри:185:2600;Гальмівні колодки:360:2100;Щітки склоочисника:200:690
+Меблі|Торгівля|F|order|Диван:900:24500;Кухня:1500:78000;Шафа:900:18200
+Прикраси|Торгівля|E|shop|Сережки:365:2400;Каблучка:365:5200;Браслет:365:1800
+Подарунки, handmade|Торгівля|E|shop|Подарунковий бокс:365:950;Свічки, набір:180:480;Іменна чашка:365:350
+Іграшки|Торгівля|E|shop|Конструктор:365:1600;Лялька:365:900;Настільна гра:300:750
+Квіти|Торгівля|E|shop|Букет троянд:365:1400;Букет до свята:365:1100;Композиція:365:1900
+Шини|Торгівля|D|shop|Зимові шини, 4 шт.:365:11800;Літні шини, 4 шт.:365:10400
+Сад, насіння|Торгівля|D|shop|Насіння, набір:365:420;Розсада:365:900;Добрива:180:560
+Рибалка, туризм|Торгівля|D|shop|Снасті:365:1300;Намет:365:4200;Спальник:365:2300
+Манікюр|Краса|B|salon|Манікюр із покриттям:23:650;Педикюр:34:800;Зняття й догляд:23:400
+Перукарня|Краса|B|salon|Стрижка:42:600;Фарбування:52:2200;Догляд:45:900
+Барбершоп|Краса|B|salon|Стрижка чоловіча:27:500;Стрижка і борода:25:750
+Косметолог|Краса|B|salon|Чистка обличчя:45:1200;Пілінг:30:1100;Масаж обличчя:14:700
+Брови й вії|Краса|B|salon|Корекція і фарба:29:450;Нарощування вій:24:900
+Масаж|Краса|B|salon|Масаж спини:14:800;Масаж загальний:21:1200
+Епіляція|Краса|B|salon|Лазерна епіляція:40:1500;Шугаринг:28:700
+Тату, пірсинг|Краса|F|order|Татуювання:600:3500;Корекція:600:800
+Кавʼярня|Їжа|A|food|Капучино й круасан:4:165;Сніданок:7:240
+Доставка їжі|Їжа|A|food|Піца:10:260;Суші-сет:14:780;Бізнес-ланч:5:210
+Пекарня|Їжа|A|food|Хліб і випічка:5:140;Пиріг:20:390
+Торти на замовлення|Їжа|E|shop|Торт на день народження:365:1700;Торт на ювілей:365:2600;Набір капкейків:365:900
+Кейтеринг|Їжа|G|b2b|Фуршет:75:18500;Обіди в офіс:14:6200
+Автосервіс|Послуги|C|auto|Заміна оливи й фільтрів:185:2900;Діагностика ходової:240:900;Гальмівні колодки:330:3400
+Автомийка|Послуги|B|auto|Комплексна мийка:20:550;Хімчистка салону:180:2400
+Прибирання|Послуги|B|call|Підтримувальне прибирання:14:1600;Генеральне прибирання:120:4200
+Кондиціонери|Послуги|C|call|Чистка кондиціонера:365:1200;Заправка:365:1500
+Котли, бойлери|Послуги|C|call|Обслуговування котла:365:1700;Чистка бойлера:365:1300
+Ремонт техніки|Послуги|C|call|Ремонт пралки:500:1900;Профілактика:365:900
+Ремонт квартир|Послуги|F|order|Ремонт під ключ:2000:240000;Ванна кімната:1500:86000
+Вікна, двері|Послуги|F|order|Вікна, комплект:2000:42000;Двері вхідні:2000:21000
+Електрик, сантехнік|Послуги|F|call|Виклик і ремонт:300:1100;Монтаж:500:5200
+Хімчистка, ательє|Послуги|B|call|Чистка верхнього одягу:180:650;Підгін одягу:90:350
+Вантажоперевезення|Послуги|G|b2b|Перевезення містом:21:3200;Міжміський рейс:30:14000
+Фотограф|Послуги|E|order|Сімейна зйомка:365:3500;Випускний альбом:365:9000;Дитяче свято:365:3000
+Свята, аніматори|Послуги|E|order|День народження:365:5500;Випускний:365:12000
+Туризм|Послуги|D|order|Тур на море:365:48000;Екскурсія:200:2200
+Подобова оренда|Послуги|D|order|Вихідні в будиночку:365:5600;Тиждень відпочинку:365:21000
+Страхування|Послуги|C|order|Автоцивілка:365:2900;Страховка майна:365:1800
+Нерухомість|Послуги|F|order|Продаж квартири:3000:60000;Оренда квартири:400:16000
+Юрист|Послуги|F|order|Консультація:400:1500;Супровід справи:900:22000
+Бухгалтер|Послуги|H|edu|Ведення ФОП, місяць:31:1500;Звітність, квартал:92:1200
+SMM, дизайн, сайти|Послуги|G|b2b|Ведення соцмереж:31:14000;Лендинг:300:26000;Банери:45:3200
+Друк, поліграфія|Послуги|G|b2b|Візитки й листівки:70:2400;Наліпки, тираж:45:5200
+Ветклініка|Здоровʼя|C|visit|Щорічне щеплення:365:750;Огляд:180:450
+Грумінг|Здоровʼя|B|visit|Стрижка собаки:55:900;Купання і вичісування:35:600
+Стоматологія|Здоровʼя|C|visit|Професійна гігієна:182:1700;Огляд:182:500
+Психолог|Здоровʼя|B|visit|Консультація:8:1200
+Спортзал, фітнес|Навчання|H|edu|Абонемент на місяць:31:1100;10 персональних:42:4200
+Йога, танці|Навчання|H|edu|8 занять:33:1300;Пробне заняття:20:200
+Репетитор|Навчання|H|edu|8 уроків:31:3200;Підготовка до НМТ, місяць:31:3600
+Мовні курси|Навчання|H|edu|Рівень, 2 місяці:62:5400;Розмовний клуб:31:900
+Дитячі гуртки|Навчання|H|edu|Гурток, місяць:31:1400;Літній табір:365:6500
+Автошкола|Навчання|F|order|Курс категорії B:3000:13500;Додаткові заняття:200:2400
+Оптовий склад|Опт|G|b2b|Стаканчики, ящик:14:5400;Хімія, набір:29:6200;Папір, палета:35:11800
+Постачання для кафе|Опт|G|b2b|Кава в зернах, 10 кг:18:8900;Сиропи, ящик:30:3600
+Будматеріали|Опт|G|b2b|Суміші, палета:35:14500;Профіль, партія:40:9800
+Своє виробництво|Опт|G|b2b|Партія продукції:30:22000;Пробна партія:90:4500
+Інший бізнес|Інше|X|shop|Товар або послуга А:45:900;Товар або послуга Б:120:1600`;
+const P=B.split('\n').map((l,i)=>{const[n,g,k,w,it]=l.split('|');return{i,n,g,k,w,it:it.split(';').map(x=>{const a=x.split(':');return[a[0],+a[1],+a[2]]})}});
+// як говорити з людьми різних справ
+const W={
+ shop:{o:['покупка','покупки','покупок'],v:'Купує',d:'купили',s:'продажу',cyc:'Добрий день! Минулого разу ви брали в нас: {товар}. Якщо вже закінчується, повторимо?'},
+ food:{o:['замовлення','замовлення','замовлень'],v:'Замовляє',d:'замовили',s:'замовлення',cyc:'Добрий день! Минулого разу ви брали: {товар}. Приготувати вам сьогодні ще?'},
+ salon:{o:['візит','візити','візитів'],v:'Приходить',d:'прийшли',s:'візиту',cyc:'Добрий день! Минулого разу ви були в нас: {товар}. Записати вас на зручний час?'},
+ visit:{o:['візит','візити','візитів'],v:'Приходить',d:'прийшли',s:'візиту',cyc:'Добрий день! Час планового візиту. Підібрати вам зручний день?'},
+ auto:{o:['заїзд','заїзди','заїздів'],v:'Заїжджає',d:'заїхали',s:'заїзду',cyc:'Добрий день! Минулого разу ми робили вам: {товар}. Схоже, вже час. Записати вас?'},
+ call:{o:['звернення','звернення','звернень'],v:'Звертається',d:'звернулись',s:'виклику',cyc:'Добрий день! Минулого разу ми робили у вас: {товар}. Схоже, вже час знову. Коли вам зручно?'},
+ order:{o:['замовлення','замовлення','замовлень'],v:'Замовляє',d:'замовили',s:'замовлення',cyc:'Добрий день! Ми вже працювали з вами: {товар}. Чи не потрібна допомога зараз?'},
+ edu:{o:['оплата','оплати','оплат'],v:'Платить',d:'продовжили',s:'оплати',cyc:'Добрий день! Добігає кінця: {товар}. Продовжуємо?'},
+ b2b:{o:['замовлення','замовлення','замовлень'],v:'Замовляє',d:'замовили',s:'замовлення',cyc:'Добрий день! Минулого разу робили для вас: {товар}. Готуємо наступне?'}};
+// вага приводів для кожної моделі бізнесу
+const K={A:{cyc:1,year:.2,next:.5,care:.3,lead:1,drop:1,lost:.5},B:{cyc:1,year:.1,next:.3,care:.3,refer:.3,lead:1,drop:.6,lost:.6},C:{cyc:.35,term:1.6,next:.2,care:.4,refer:.4,lead:1,lost:.3},D:{cyc:.1,year:1.4,next:.4,care:.3,refer:.2,lead:1.1,lost:.2},E:{cyc:.1,year:1.4,next:.3,care:.5,refer:.4,lead:1.1,lost:.2},F:{next:.3,care:1,refer:1,lead:1.5},G:{cyc:1.2,next:.4,care:.2,refer:.2,lead:1.2,drop:1.3,lost:.7},H:{cyc:1.2,next:.3,care:.3,refer:.5,lead:1.1,lost:.8},I:{cyc:.2,year:.5,next:1.3,care:.6,refer:.2,lead:1.1,lost:.3},X:{cyc:1,year:.6,next:.8,care:.5,refer:.4,lead:1.1,drop:1,lost:.4}};
+const R={
+ cyc:{n:'Пора знову',t:'Звичний строк минає або вже минув.'},
+ lead:{n:'Не домовились',t:'Питали ціну або почали замовляти й зникли.',m:'Добрий день! Ви цікавились: {товар}. Ще актуально? Відповім на питання або підберу інший варіант.'},
+ term:{n:'Підходить строк',t:'Огляд, обслуговування чи продовження за календарем.',m:'Добрий день! Наближається плановий строк. Минулого разу було: {товар}. Підібрати вам зручний день?'},
+ year:{n:'Торік у цей час',t:'День народження, свято або сезон повторюється щороку.',m:'Добрий день! Торік у цей час ви замовляли в нас: {товар}. Чи плануєте щось цього року? Встигнемо все підготувати.'},
+ next:{n:'Логічне продовження',t:'Після цієї покупки інші зазвичай беруть ще щось.',m:'Добрий день! Ви брали в нас: {товар}. До цього часто беруть ще: {далі}. Показати варіанти?'},
+ care:{n:'Спитати, як усе',t:'Свіжий клієнт: добрий момент для відгуку.',m:'Добрий день! Ви нещодавно були нашим клієнтом: {товар}. Усе гаразд? Якщо так, будемо вдячні за короткий відгук.'},
+ refer:{n:'Попросити порадити',t:'Самому більше не треба, але є друзі й сусіди.',m:'Добрий день! Сподіваюсь, усе служить добре: {товар}. Якщо хтось із знайомих шукає таке саме, порадьте нас, будемо вдячні.'},
+ drop:{n:'Беруть менше',t:'Ходять, але чек просів.',m:'Добрий день! Помітили, що останнім часом ви берете менше. Може, чогось не вистачає або щось не влаштувало? Хочемо виправити.'},
+ lost:{n:'Давно не було',t:'Були постійними і зникли.',m:'Добрий день! Давно вас не бачили. Минулого разу було: {товар}. Чи можемо бути корисні зараз?'}};
+root.Biz={list:P,words:W,kinds:K,reasons:R};
+})(typeof module!=='undefined'?module.exports:window);
+</script>
+<script>
+{
+const CFG={free:true,limit:10,tg:'yadhtl',price:390,links:false,...(window.PRYVID||{})};
+const P=window.Povtor,Z=window.Biz,D=P.DAY,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const nf=n=>Math.round(n).toLocaleString('uk-UA'),pl=(n,a,b,c)=>{n=Math.abs(Math.round(n))%100;const k=n%10;return n>10&&n<20?c:k===1?a:k>1&&k<5?b:c},dd=n=>Math.round(n)+' '+pl(n,'день','дні','днів');
+const cutS=(s,n)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('pryvid.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pryvid.'+k,JSON.stringify(v))}catch{}}};
+const LIM=innerWidth<700?5:10,ORDER=['cyc','lead','term','year','next','drop','lost','care','refer'];
+let U=LS.get('user',{}),sent=LS.get('sent',[]),demoSent=[];
+const S={rows:[],leads:[],demo:true,cl:[],rs:[],tab:'all',lim:LIM,skip:new Set(),b:Z.list.find(b=>b.n===LS.get('biz',''))||Z.list.find(b=>b.n==='Манікюр')};
+const W=()=>Z.words[S.b.w],KW=()=>Z.kinds[S.b.k],SN=()=>S.demo?demoSent:sent,term=()=>U.term||(S.b.k==='C'?S.b.it[0][1]:0);
+const tplOf=k=>LS.get('t.'+k+(k==='cyc'?'.'+S.b.w:''),k==='cyc'?W().cyc:Z.reasons[k].m);
+
+// ——— вигадані клієнти для прикладу, за моделлю бізнесу
+function demo(b){let s=(b.i+3)*7919+11;const r=()=>(s=(s*48271)%2147483647)/2147483647,nr=()=>(r()+r()+r()+r()-2)*1.1,k=b.k,now=Date.now(),R=[],L=[],one=k==='F',big=k==='G';
+ const f=['Оксана','Ірина','Андрій','Наталія','Дмитро','Юлія','Сергій','Марина','Тарас','Олена','Богдан','Світлана','Роман','Катерина','Павло'],l=['Коваль','Бондар','Мельник','Ткач','Шевчук','Кравець','Поліщук','Лисенко','Гнатюк','Савчук','Романюк','Дяк','Мороз','Гончар','Панчук','Вербич','Сидорук'],c1=['Кавʼярня','Крамниця','Пекарня','Готель','Їдальня','Бістро'],c2=['Світанок','Затишок','Горішок','Каштан','Липа','Бриз','Обрій','Калина'];
+ const N=one?160:big?110:k==='D'||k==='E'?420:360,keep={A:.9,B:.88,C:.75,D:.55,E:.55,F:.05,G:.96,H:.86,I:.5,X:.75}[k],mx=Math.max(...b.it.map(x=>x[1])),span=one?420:Math.min(1300,Math.max(260,mx*3.4));
+ const who=i=>[big?c1[Math.floor(r()*6)]+' «'+c2[Math.floor(r()*8)]+' '+(i+1)+'»':l[Math.floor(r()*17)]+' '+f[Math.floor(r()*15)],'+38000'+String(1e6+i*7919).slice(-7)];
+ for(let i=0;i<N;i++){const p=b.it[Math.floor(r()*r()*b.it.length)],yr=p[1]===365,pace=p[1]*(yr?1:.75+r()*.55),stay=r()<.4?keep*.45:keep,[name,phone]=who(i),q=big?1+Math.floor(r()*r()*4):1,fade=r()<.12;let t=now-r()*span*D,n=0;
+  while(t<now){n++;const x=(k==='I'||k==='X')&&n>1&&r()<.7?b.it[(b.it.indexOf(p)+1)%b.it.length]:p,z=fade&&n>5?.4:.85+r()*.3;R.push({c:'d'+i,t,p:x[0],q,s:Math.round(x[2]*q*z/10)*10,name,phone});if(r()>stay)break;t+=yr?(365+nr()*7)*D:pace*Math.max(.4,1+nr()*.35)*D}}
+ for(let i=0;i<(one?46:18);i++){const p=b.it[Math.floor(r()*r()*b.it.length)],[name,phone]=who(N+i);L.push({c:'l'+i,t:now-(1+r()*55)*D,p:p[0],s:p[2],name,phone})}return{R,L}}
+
+// ——— читання файлів
+function csv(t){t=t.replace(/^\uFEFF/,'');const h=t.slice(0,t.indexOf('\n')+1||undefined),d=[';','\t',','].map(c=>[h.split(c).length,c]).sort((a,b)=>b[0]-a[0])[0][1];const o=[];let r=[],v='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}else if(c==='"'&&!v)q=true;else if(c===d){r.push(v);v=''}else if(c==='\n'){r.push(v.replace(/\r$/,''));o.push(r);r=[];v=''}else v+=c}
+ if(v||r.length){r.push(v);o.push(r)}return o.filter(x=>x.some(y=>String(y).trim()))}
+const num=v=>typeof v==='number'?v:(()=>{let s=String(v??'').replace(/[^\d.,-]/g,'');const c=s.lastIndexOf(','),d=s.lastIndexOf('.');if(c>=0&&d>=0)s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(c>=0)s=/,\d{3}$/.test(s)&&!/^0,/.test(s)?s.replace(/,/g,''):s.replace(',','.');return parseFloat(s)||0})();
+function dat(v){if(v instanceof Date)return +v;if(typeof v==='number')return v>2e4&&v<8e4?Math.round((v-25569)*D)+new Date().getTimezoneOffset()*6e4:NaN;const s=String(v??'').trim();let m=s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})(?:\D+(\d{1,2}):(\d{2}))?/);if(m){let d=+m[1],o=+m[2],y=+m[3];if(y<100)y+=2000;if(MDY||o>12)[d,o]=[o,d];return o>12||d>31?NaN:+new Date(y,o-1,d,+(m[4]||12),+(m[5]||0))}m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);return m?+new Date(+m[1],m[2]-1,+m[3],+(m[4]||12),+(m[5]||0)):NaN}
+// поле, підпис, [зразок назви, вага]…, чого не брати
+const FL=[
+ ['date','Дата',[[/^(дата|date|час|день|коли)$/i,9],[/(дата|date|час).*(замов|заказ|order|створ|созд|візит|визит|продаж|чек|покуп|запис|докум)|created|відкрит|открыт/i,10],[/дата|date/i,6],[/закрит|закрыт|оплач|paid at/i,3]],/народж|рожд|birth|достав|deliver|відправ|отправ|оновл|обновл|updated|гарант|наступ/i],
+ ['phone','Телефон',[[/^(телефон|тел\.?|phone|моб.*)$/i,9],[/(телефон|тел|phone|моб).*(клієнт|клиент|покуп|замовн|customer|гост|одержув|отримув|получат)|(клієнт|клиент|покуп|customer|billing).*(тел|phone)/i,10],[/телеф|^тел|phone|мобіл|мобил/i,6]],/менедж|manager|операт|майст|мастер|компан|магаз/i],
+ ['name','Клієнт',[[/^(клієнт|клиент|піб|п\.\s?і\.\s?б\.?|фио|покупець|покупатель|контрагент|гість|гость|пацієнт|учень|замовник|заказчик|customer|client)$/i,10],[/клієнт|клиент|покуп|контраг|піб|фио|customer|billing name|гість|пацієнт|замовник|заказчик|партнер/i,7],[/^(ім.?я|имя|name|full name|first name|компанія|компания)$/i,5],[/отримувач|одержувач|получател|recipient|shipping name/i,6]],/менедж|manager|відповід|ответств|офіц|касир|майст|мастер|товар|послуг|услуг|назв|тел|phone|mail|пошт|почт|id$|код|груп|тип|статус|коммент|комент|адрес/i],
+ ['last','Прізвище окремо',[[/^(прізвище|фамилия|last ?name|surname)/i,9]],/менедж/i],
+ ['mail','Пошта',[[/e-?mail|електронна|электронн/i,9],[/^(пошта|почта)$/i,5]],/менедж/i],
+ ['prod','Товар або послуга',[[/^(товар|товари|товары|послуга|послуги|услуга|услуги|номенклатура|найменування|наименование|product|item|service|страва|абонемент|позиція|позиции)$/i,10],[/назва (тов|поз|посл)|назван.*(тов|усл)|lineitem name|product name|item name/i,10],[/опис відпр|вміст|содержим/i,7],[/товар|послуг|услуг|номенкл|найменув|наименов|product|страва|блюдо|робот|абонемент/i,6]],/кільк|колич|ціна|цена|сум|код|артик|^id|id$|sku|quantity|price|груп|катег|знижк|скидк|ваг|вес|опис тов|посил|ссыл|фото|qty/i],
+ ['qty','Кількість',[[/кільк|колич|qty|quantity|^к-?сть|^кол-?во|^шт/i,9]],/замовл|заказ|orders/i],
+ ['sum','Сума',[[/сума.*(тов|поз|рядк)|сумма.*(тов|поз|стр)|line ?total/i,11],[/^(сума|сумма|total|разом|итого|всього|всего|вартість|стоимость|amount)$/i,10],[/сума|сумма|total|разом|итого|всього|вартіст|стоимост|amount|до сплати|к оплате|оплачен|виручк|выручк/i,8],[/ціна|цена|price|тариф/i,4],[/накладен|контроль оплати|післяплат/i,6],[/оцін|оголош|объявл/i,3]],/знижк|скидк|discount|прибут|прибыл|собів|себест|достав|deliver|shipping|коміс|комис|податк|налог|tax|борг|долг|refund|поверн|без пдв|статус|бонус/i],
+ ['ord','Номер замовлення',[[/(номер|№|id|код).*(замов|заказ|чек|докум|order)|(замов|заказ|order|чек).*(номер|№|id|number)/i,10],[/^(№|номер|чек|id|замовлення|заказ|order|name)$/i,6]],/тел|клієнт|клиент|customer|ттн|наклад|дата|date|статус/i],
+ ['ok','Згода на повідомлення',[[/згод|соглас|consent|accepts|opt.?in|розсил|рассыл/i,9]],null],
+ ['st','Статус',[[/^(статус|status|стан|состояние)$/i,10],[/(статус|status|стан|состоян).*(замов|заказ|order|візит)|cancel/i,9],[/статус|status|состоян/i,5]],/оплат|payment|financial|fulfil|достав/i]];
+let G=null,MDY=false;
+const isPh=v=>{const d=String(v).replace(/\D/g,'');return d.length>=9&&d.length<=13&&!/[a-zа-яіїєґ]{3}/i.test(String(v))&&!/^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}/.test(String(v).trim())&&!/^\d{4}-\d\d-\d\d/.test(String(v).trim())},isDt=v=>isFinite(dat(v)),isNm=v=>typeof v==='number'||/^[^a-zа-яіїєґ]{0,3}\s?-?\d[\d\s.,\u00a0]*\s?\S{0,4}$/i.test(String(v).trim());
+const fits={date:isDt,phone:isPh,mail:v=>/\S@\S+\.\S/.test(v),qty:isNm,sum:isNm};
+function guess(g){const nm=(c,f)=>{c=String(c??'').trim();if(!c||c.length>60||f[3]&&f[3].test(c))return 0;let b=0;for(const[r,w]of f[2])if(w>b&&r.test(c))b=w;return b};
+ let hi=0,best=-1;for(let i=0;i<Math.min(20,g.length-1);i++){const k=FL.filter(f=>g[i].some(c=>nm(c,f))).length;if(k>best){best=k;hi=i}}
+ const wd=Math.max(...g.slice(hi,hi+50).map(r=>r.length)),h=Array.from({length:wd},(_,i)=>String(g[hi][i]??'').trim()),b=g.slice(hi+1),st=Math.max(1,Math.floor(b.length/300)),sm=h.map((_,i)=>{const o=[];for(let k=0;k<b.length&&o.length<80;k+=st){const v=b[k][i];if(v!=null&&String(v).trim()!=='')o.push(v)}return o});
+ const share=(i,t)=>sm[i].length?sm[i].filter(t).length/sm[i].length:0,mp={},cand=[];
+ for(const f of FL)h.forEach((x,i)=>{let w=nm(x,f);if(!w)return;const t=fits[f[0]];if(t){const q=share(i,t);if(q<.5)return;w+=q}if(!sm[i].length)return;cand.push([w-i*.001,f[0],i])});
+ for(const f of FL)mp[f[0]]=-1;const used=new Set();for(const[,k,i]of cand.sort((a,b)=>b[0]-a[0]))if(mp[k]<0&&!used.has(i)){mp[k]=i;used.add(i)}
+ // назва нічого не сказала — дивимось на вміст
+ for(const k of['date','mail','phone'])if(mp[k]<0){const i=h.findIndex((x,j)=>!used.has(j)&&sm[j].length>2&&share(j,fits[k])>.85&&!FL.find(f=>f[0]===k)[3].test(x)&&!(k==='date'&&sm[j].every(v=>typeof v==='number')&&!/дат|date|день/i.test(x))&&!(k==='phone'&&!sm[j].some(v=>/^\s*(\+|0|380|\()/.test(String(v)))));if(i>=0){mp[k]=i;used.add(i)}}
+ return{h,b,mp}}
+// 03/04/2026: день чи місяць першим? Вирішує весь стовпець
+function order(b,i){let a=0,c=0;for(const r of b){const m=String(r[i]??'').trim().match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-]\d{2,4}/);if(m){if(+m[1]>12)a++;if(+m[2]>12)c++}}return c>0&&a===0}
+function toRows({h,b,mp}){MDY=mp.date>=0&&order(b,mp.date);const unit=mp.sum>=0&&/ціна|цена|price|тариф/i.test(h[mp.sum])&&!/сум|total/i.test(h[mp.sum]),at=(r,k)=>mp[k]>=0?r[mp[k]]:'',lead=/дума|прорах|просч|кошик|корзин|не ?оплач|очіку\S* оплат|ожида\S* оплат|unpaid|pending|abandon|не домов|зник|пропав|заявк|^лід|lead|пропозиц|перегов|цікав|интерес/i,L=[],bad=/скас|отмен|відмов|відмін|отказ|не прий|неявк|no.?show|cancel|поверн|возврат|refund|void/i,o=[];let last={},sk=0,cn=0;
+ for(const r of b){const ord=String(at(r,'ord')??'').trim();let t=dat(at(r,'date')),name=[at(r,'last'),at(r,'name')].map(x=>String(x??'').trim()).filter(Boolean).join(' '),ph=String(at(r,'phone')??'').replace(/\D/g,''),ml=String(at(r,'mail')??'').trim().toLowerCase();
+  if((!isFinite(t)||(!name&&!ph&&!ml))&&(ord?ord===last.ord:String(at(r,'prod')??'').trim())&&last.t){t=isFinite(t)?t:last.t;name=name||last.name;ph=ph||last.ph;ml=ml||last.ml}
+  const c=ph.length>=9?'t'+ph.slice(-9):ml?'m'+ml:name?'n'+name.toLowerCase():'';if(!isFinite(t)||!c||t>Date.now()+D){sk++;continue}last={ord,t,name,ph,ml};
+  const sv=String(at(r,'st')??''),okv=mp.ok>=0?/^\s*(так|да|yes|true|1|є|\+|згод|subscribed)/i.test(String(at(r,'ok')??'')):null;if(lead.test(sv)){L.push({c,t,p:String(at(r,'prod')??'').trim(),s:num(at(r,'sum')),name,ok:okv,phone:ph.length>=9?'+'+(ph.length===9?'380'+ph:ph.length===10&&ph[0]==='0'?'38'+ph:ph):ml,ok:okv});continue}if(bad.test(sv)){cn++;continue}
+  o.push({c,t,p:String(at(r,'prod')??'').trim(),q:num(at(r,'qty'))||1,s:num(at(r,'sum'))*(unit?num(at(r,'qty'))||1:1),name,phone:ph.length>=9?'+'+(ph.length===9?'380'+ph:ph.length===10&&ph[0]==='0'?'38'+ph:ph.length===11&&ph.startsWith('80')?'3'+ph:ph):ml,ord})}
+ // сума всього замовлення, повторена в кожному рядку, — ділимо, щоб не порахувати двічі
+ const by=new Map();for(const r of o)if(r.ord){const k=r.ord+'|'+r.c;by.has(k)?by.get(k).push(r):by.set(k,[r])}
+ const mul=[...by.values()].filter(a=>a.length>1),same=mul.filter(a=>a.every(r=>r.s===a[0].s));if(mul.length>=5&&same.length>mul.length*.8)for(const a of mul)if(a.every(r=>r.s===a[0].s))a.forEach(r=>r.s/=a.length);
+ return{o,sk,cn,L}}
+const say=(t)=>{$('msg').hidden=!t;$('msg').textContent=t||''};
+let XL=null;const xl=()=>XL||(XL=new Promise((y,n)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=()=>y(window.XLSX);e.onerror=()=>{XL=null;n(Error('Модуль для Excel не завантажився. Збережіть файл як CSV або вставте дані з таблиці.'))};document.head.append(e)}));
+async function grid(f){const u=await f.arrayBuffer(),b=new Uint8Array(u,0,Math.min(4,u.byteLength));if((b[0]===0x50&&b[1]===0x4B)||(b[0]===0xD0&&b[1]===0xCF)){const X=await xl(),wb=X.read(u,{type:'array'});return wb.SheetNames.map(n=>X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})).sort((a,b)=>b.length-a.length)[0]}
+ let t=new TextDecoder(b[0]===0xFF&&b[1]===0xFE?'utf-16le':'utf-8').decode(u);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1251').decode(u);return csv(t)}
+async function read(fs){say('Читаю…');try{let a=null;for(const f of fs){const g=await grid(f);if(!g||g.length<2)throw Error('У файлі «'+f.name+'» нема рядків із даними.');const x=guess(g);if(!a)a=x;else if(x.h.join('|')===a.h.join('|'))for(const r of x.b)a.b.push(r);else throw Error('Файли мають різні стовпці. Завантажте їх по одному або зведіть в одну таблицю.')}ask(a)}catch(e){say(e.message||'Не вдалося прочитати файл.');ev('file_error')}}
+function ask(a){G=a;say('');LS.set('cols',a.h.filter(Boolean).slice(0,40).map(x=>x.slice(0,40)));$('mapn').textContent='Знайшов '+nf(G.b.length)+' '+pl(G.b.length,'рядок','рядки','рядків')+'. Потрібні дата і клієнт: телефон, пошта або ім’я. Решта за бажанням.';
+ $('cols').innerHTML=FL.map(x=>`<label>${x[1]}<select data-k="${x[0]}"><option value="-1">нема</option>${G.h.map((h,i)=>{const e=G.b.slice(0,9).map(r=>r[i]).find(v=>String(v??'').trim());return`<option value="${i}"${G.mp[x[0]]===i?' selected':''}>${esc(cutS(h||'Стовпець '+(i+1),28))}${e!=null&&typeof e!=='number'?' · '+esc(cutS(String(e),16)):''}</option>`}).join('')}</select></label>`).join('');
+ $('map').hidden=false;$('map').scrollIntoView({behavior:'smooth'})}
+$('pick').onclick=()=>$('file').click();$('file').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)read(f)};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();const f=[...e.dataTransfer.files];if(f.length)read(f)});
+$('pasteb').onclick=()=>{$('pastew').hidden=!$('pastew').hidden;if(!$('pastew').hidden)$('paste').focus()};
+$('pgo').onclick=()=>{const g=csv($('paste').value+'\n');if(g.length<2||g[0].length<2){say('Скопіюйте хоча б два стовпці разом із шапкою: дату і клієнта.');return}$('pastew').hidden=true;$('paste').value='';ask(guess(g))};
+
+$('nogo').onclick=()=>$('map').hidden=true;
+$('go').onclick=()=>{document.querySelectorAll('#cols select').forEach(s=>G.mp[s.dataset.k]=+s.value);if(G.mp.date<0||(G.mp.phone<0&&G.mp.name<0&&G.mp.mail<0)){$('mapn').textContent='Вкажіть дату і хоча б одне: телефон, пошту або ім’я.';return}
+ const x=toRows(G),n=new Set([...x.o,...x.L].map(r=>r.c)).size;if(n<3){$('mapn').textContent='Розпізнав лише '+n+' '+pl(n,'клієнта','клієнтів','клієнтів')+'. Перевірте, чи правильно вибрані стовпці.';return}
+ $('map').hidden=true;S.demo=false;if(G.mp.ok>=0&&!U.cons){U.cons='col';LS.set('user',U)}save({o:x.o,L:x.L});busy(()=>{run(x.o,x.L);scrollTo({top:0})});const a=[];if(x.cn)a.push('скасованих: '+nf(x.cn));if(x.sk)a.push('без дати чи клієнта: '+nf(x.sk));say(a.length?'Пропустив '+a.join('; ')+'.':'')};
+const idb=()=>new Promise((y,n)=>{const q=indexedDB.open('pryvid',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)});
+async function save(v){try{const d=await idb(),t=d.transaction('k','readwrite');v?t.objectStore('k').put(v,'rows'):t.objectStore('k').delete('rows')}catch{}}
+async function load(){try{const d=await idb();return await new Promise(y=>{const q=d.transaction('k').objectStore('k').get('rows');q.onsuccess=()=>y(q.result);q.onerror=()=>y(null)})}catch{return null}}
+
+const busy=f=>{$('sub').textContent='Шукаю приводи…';setTimeout(f,40)};
+$('forget').onclick=()=>{save(null);sent=[];LS.set('sent',[]);LS.set('cols',[]);say('Ваші дані стерто з цього браузера.');showDemo()};
+function showDemo(){S.demo=true;demoSent=[];const x=demo(S.b);run(x.R,x.L)}
+
+function run(rows,leads){S.rows=rows;S.leads=leads||[];S.lim=LIM;S.skip=new Set();S.tab='all';let mx=0;for(const r of rows)if(r.t>mx)mx=r.t;for(const r of S.leads)if(r.t>mx)mx=r.t;S.mx=mx;const fr=Date.now();S.now=fr-mx>14*D?mx:fr;S.old=S.now===mx;
+ const t=P.tune(rows,S.now,{});S.cfg=t.cfg;S.bt=t.bt;S.cl=P.clients(rows,S.now,S.cfg);S.m=P.train(S.cl,S.now,S.cfg);P.score(S.cl,S.m,S.now,S.cfg);S.hl=P.health(S.cl,S.m,S.now,S.cfg);find();draw()}
+const find=()=>{S.rs=P.reasons(S.cl,S.leads,S.m,S.now,S.cfg,KW(),term());for(const x of S.rs)x.id=x.c.id};
+const hash=x=>{let h=2166136261;for(const c of x){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0},ctl=id=>hash(id+'k')%5===0;
+const wrote=x=>SN().find(z=>z.c===x.id&&!z.k&&z.t>x.c.last.t);
+const may=x=>S.demo||U.cons==='all'||x.k==='lead'||x.k==='care'||(U.cons==='col'&&x.c.ok===true);
+const text=x=>{const w=(x.c.name||'').split(/\s+/),g=x.o?x.o.main:x.c.main;return tplOf(x.k).replace(/\{товар\}/g,g||'ваше замовлення').replace(/\{далі\}/g,x.b||'').replace(/\{ім.?я\}/g,(w.length>1?w[1]:w[0])||'').replace(/ +([,!.?])/g,'$1')};
+const why=x=>{const c=x.c,e=Math.round(c.e),p=Math.max(1,Math.round(c.pace||1));switch(x.k){
+ case'cyc':return`${W().v} раз на ${dd(p)}, минуло ${e}. `+(c.u>=S.cfg.late?`<em>Запізнюється на ${dd(e-p)}</em>`:'<em>Саме час</em>');
+ case'lost':return`Зазвичай раз на ${dd(p)}, а зараз <em>${dd(e)} тиші</em>`;
+ case'lead':return`Цікавились ${dd(e)} тому й <em>не купили</em>`;
+ case'term':return x.left>0?`Плановий строк <em>через ${dd(x.left)}</em>`:`Плановий строк <em>минув ${dd(-x.left)} тому</em>`;
+ case'year':return`Торік замовляли <em>${new Date(x.o.t).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}</em>`;
+ case'next':return`Після «${esc(cutS(c.main,34))}» часто беруть <em>${esc(cutS(x.b,34))}</em>`;
+ case'drop':return`Чек просів: <em>${nf(c.old)} → ${nf(c.nw)} грн</em>`;
+ case'care':return`Були ${dd(e)} тому. Добрий момент для відгуку`;
+ default:return`Були ${dd(e)} тому, лише раз. Можуть порадити вас`}};
+
+function draw(){const own=!S.demo;$('stt').textContent=own?nf(S.cl.length+S.leads.length)+' '+pl(S.cl.length+S.leads.length,'людина','людини','людей')+' у списку':'Вигадані клієнти';$('forget').hidden=S.demo;$('pick').textContent=own?'Оновити файл':'Завантажити файл';$('chb').textContent=S.b.n;
+ const n=S.rs.filter(may).length;$('h1').textContent=n?nf(n)+' '+pl(n,'привід','приводи','приводів')+' написати':'Сьогодні приводів нема';$('sub').textContent=own?(S.old?'Останній запис у файлі: '+new Date(S.now).toLocaleDateString('uk-UA')+', рахую на цей день. ':'')+'Найцінніші йдуть першими.':'Приклад для справи «'+S.b.n+'». Завантажте свій список, і тут будуть ваші клієнти.';
+ today();money();tabs();list();proof();sets();fbk()}
+
+// ——— на сьогодні
+const day=()=>new Date().toDateString();
+function queue(){return S.rs.filter(x=>may(x)&&!wrote(x)&&!S.skip.has(x.id)&&!(U.ctl!==0&&ctl(x.id)&&x.k!=='care'&&x.k!=='refer'))}
+function today(){const L=U.day||10,did=SN().filter(x=>!x.k&&new Date(x.t).toDateString()===day()).length;let q=queue();
+ // різноманітність: не більше половини черги з одного приводу
+ S.q=q;const tot=Math.min(L,did+q.length),x=did<L?q[0]:null;$('pgi').style.width=(tot?Math.min(1,did/tot)*100:0)+'%';$('tdn').textContent=tot?did+' з '+tot+' написано':'';
+ const bl=S.rs.filter(z=>!may(z)).length;$('blk').innerHTML=!S.demo&&U.cons&&bl?`Ще ${nf(bl)} ${pl(bl,'привід чекає','приводи чекають','приводів чекають')} на згоду клієнта. Додайте у файл стовпець «Згода» або питайте при новому замовленні: <button class="lk" id="cq">скопіювати фразу</button>`:'';
+ if($('cq'))$('cq').onclick=e=>copy('Можна писати вам у месенджер, коли прийде час повторити або зʼявиться щось для вас? Відмовитись можна будь-коли, просто напишіть «стоп».',e.currentTarget);
+ if(!S.demo&&!U.cons){$('card').innerHTML=`<p class="t">Клієнти погоджувались отримувати від вас повідомлення?</p><p style="margin:10px 0 16px;max-width:62ch">За рекламу без попередньої згоди в Україні штрафують. Тому без згоди покажу лише тих, хто сам до вас звертався або щойно був клієнтом.</p><div class="row"><button class="pri" data-c="all">Так, усі</button><button data-c="col">Частина, є у файлі</button><button data-c="none">Ще ні</button></div>`;return}
+ if(!x){$('card').innerHTML=`<p class="t">${did?'На сьогодні все':'Зараз писати нікому'}</p><p style="margin-top:8px">${did?'Поверніться завтра. Коли з’являться нові продажі, оновіть файл, і стане видно, скільки це принесло.':'Оновіть файл, коли будуть нові дані.'}</p>`;return}
+ const c=x.c,ph=/^\+\d/.test(c.phone)?c.phone:'';$('card').innerHTML=`<span class="tag">${Z.reasons[x.k].n}</span><p class="t">${esc(c.name||c.phone||'Без імені')}</p><p style="font-weight:500">${esc(c.name?c.phone:'')}</p><p class="why" style="margin-top:6px">${why(x)}${c.avg?` · ${nf(x.k==='year'?x.o.s:c.avg)} грн`:''}</p><div class="x">${esc(text(x))}</div><div class="row"><button class="pri" data-a="copy">Копіювати текст</button>${CFG.links&&ph?`<a class="btn" href="viber://chat?number=${encodeURIComponent(ph)}">Viber</a><a class="btn" href="https://wa.me/${ph.slice(1)}?text=${encodeURIComponent(text(x))}" target="_blank" rel="noopener">WhatsApp</a>`:ph?'<button data-a="phone">Копіювати номер</button>':''}<button data-a="ok">Написав, далі</button><button data-a="no">Пропустити</button></div>`}
+$('card').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){U.cons=b.dataset.c;LS.set('user',U);draw();return}const x=S.q[0];if(b.dataset.a==='copy')return copy(text(x),b);if(b.dataset.a==='phone')return copy(x.c.phone,b);if(b.dataset.a==='ok')mark(x);else S.skip.add(x.id);today();list()};
+function mark(x,off){if(off){const a=SN().filter(z=>!(z.c===x.id&&z.t>x.c.last.t));if(S.demo)demoSent=a;else sent=a}else{const t=Date.now(),H=Math.max(14,S.cfg.H);SN().push({c:x.id,t,H,k:0,r:x.k});if(U.ctl!==0&&SN().filter(z=>!z.k).length%4===1){const u=new Set(SN().filter(z=>z.k).map(z=>z.c)),p=y=>y.p??.1,z=S.rs.filter(y=>ctl(y.id)&&y.k===x.k&&!u.has(y.id)).sort((a,b)=>Math.abs(p(a)-p(x))-Math.abs(p(b)-p(x)))[0];if(z)SN().push({c:z.id,t,H,k:1,r:z.k})}}if(!S.demo)LS.set('sent',sent.slice(-6000))}
+
+// ——— гроші
+const pays=x=>x.k!=='care'&&x.k!=='refer';
+function result(){const by=new Map();for(const r of S.rows){let a=by.get(r.c);if(!a)by.set(r.c,a=[]);a.push(r)}const g=[{n:0,b:0,s:0},{n:0,b:0,s:0}];let wait=0;for(const x of SN()){if(x.r==='care'||x.r==='refer')continue;const end=x.t+x.H*D;if(S.mx<end-2*D){wait+=x.k?0:1;continue}const o=g[x.k?1:0];o.n++;let h=0;for(const r of by.get(x.c)||[])if(r.t>x.t&&r.t<=end){h=1;o.s+=r.s||0}o.b+=h}return{w:g[0],c:g[1],wait}}
+function money(){const r=+$('rate').value,m=+$('marg').value,a=S.rs.filter(pays),all=a.reduce((s,x)=>s+(x.base||0),0),M=all>0;$('rl').textContent='Відгукнеться '+r+' зі 100';$('ml').textContent='З кожних 100 грн продажу заробляю '+m;$('marg').parentElement.hidden=!M;
+ $('mh').textContent=M?'Прибуток у цих приводах':'Продажів у цих приводах';$('sum').textContent=M?nf(all*r/100*m/100)+' грн':nf(a.length*r/100);$('sumn').textContent=M?'Якщо написати всім '+nf(a.length)+'. Їхні звичайні чеки разом: '+nf(all)+' грн. Це оцінка: рухайте повзунки під свою справу.':'З '+nf(a.length)+' людей. Додайте у файл суму, і порахую гроші.';
+ const g=ORDER.map(k=>{const z=S.rs.filter(x=>x.k===k);return[k,z.length,z.reduce((s,x)=>s+(x.base||0),0)]}).filter(x=>x[1]).sort((x,y)=>M?y[2]-x[2]:y[1]-x[1]),mx=Math.max(1,...g.map(x=>M?x[2]:x[1]));$('lev').innerHTML=g.map(x=>`<button data-t="${x[0]}"><span>${Z.reasons[x[0]].n}: ${nf(x[1])}</span><b>${M&&x[2]?nf(x[2])+' грн':''}</b><i style="width:${Math.max(1,(M?x[2]:x[1])/mx*100)}%"></i></button>`).join('');
+ const f=$('fact');if(S.demo){const av=a.length?all/a.length:0;f.innerHTML=`<p><b>Так виглядатиме доказ</b></p><p style="margin-top:6px">Вигадані цифри: написали 200 людям, ${W().d} 48 (24%). Серед схожих, яким не писали, 14%. Різниця, 20 людей, і є заслугою повідомлень: <b>≈ ${nf(20*av*m/100)} грн</b> додаткового прибутку.</p>`;return}
+ const x=result(),w=x.w,c=x.c;if(!w.n){f.innerHTML=x.wait?`<p>Повідомлень у роботі: ${nf(x.wait)}. Оновіть файл через ${dd(Math.max(14,S.cfg.H))}, і тут буде видно, скільки вони принесли.</p>`:'<p>Напишіть першим людям зі списку, потім оновіть файл, і тут буде видно, скільки це принесло.</p>';return}
+ const rw=w.b/w.n,rc=c.n?c.b/c.n:0,av=w.b?w.s/w.b:0,ex=(rw-rc)*w.n*av*m/100,se=Math.sqrt(rw*(1-rw)/w.n+(c.n?rc*(1-rc)/c.n:0)),ok=c.n>=20&&rw-rc>1.64*se;
+ f.innerHTML=`<p><b>Після повідомлень ${W().d} ${nf(w.b)} з ${nf(w.n)}</b></p><p style="margin-top:6px">${M?'Продажів на '+nf(w.s)+' грн. ':''}${!c.n?'Щоб побачити саме додаткові гроші, увімкніть чесний замір у налаштуваннях.':`Серед схожих, яким не писали: ${Math.round(rc*100)}%, серед тих, кому писали: ${Math.round(rw*100)}%. `+(ok?(M?'Додатковий прибуток: <b>≈ '+nf(ex)+' грн</b>':'Повідомлення працюють.'):'Даних замало, щоб довести різницю. Пишіть далі й оновлюйте файл.')}</p>`}
+$('rate').oninput=()=>{U.rate=+$('rate').value;LS.set('user',U);money()};$('marg').oninput=()=>{U.marg=+$('marg').value;LS.set('user',U);money()};
+$('lev').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.lim=LIM;tabs();list();$('all').scrollIntoView()}};
+
+// ——— список
+function tabs(){$('tabs').innerHTML=[['all','Усі',S.rs.length],...ORDER.map(k=>[k,Z.reasons[k].n,S.rs.filter(x=>x.k===k).length])].filter(x=>x[2]||x[0]==='all').map(x=>`<button data-t="${x[0]}" aria-pressed="${S.tab===x[0]}">${x[1]}<b>${nf(x[2])}</b></button>`).join('')}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=$('tabs').scrollLeft;S.tab=b.dataset.t;S.lim=LIM;tabs();list();$('tabs').scrollLeft=l};
+const found=()=>{const q=$('find').value.trim().toLowerCase(),d=q.replace(/\D/g,'');return S.rs.filter(x=>(S.tab==='all'||x.k===S.tab)&&(!q||x.c.name.toLowerCase().includes(q)||x.c.main.toLowerCase().includes(q)||(d.length>2&&x.c.phone.includes(d))))};let view=[];
+function list(){const a=found();view=a.slice(0,S.lim);$('list').innerHTML=view.map((x,i)=>{const w=wrote(x),c=x.c;return`<div class="cl${w?' done':''}"><div class="nm">${esc(c.name||c.phone||'Без імені')}${c.name&&c.phone?`<span>${esc(c.phone)}</span>`:''}</div><div class="wy">${S.tab==='all'?Z.reasons[x.k].n+'. ':''}${why(x)}<br>${esc(cutS(c.main||'без назви товару',60))}${c.avg?' · '+nf(c.avg)+' грн':''}${x.p!=null&&x.k!=='drop'&&x.k!=='next'?' · шанс '+Math.max(1,Math.round(x.p*100))+'%':''}</div><div class="do">${may(x)?`<button data-c="${i}">Копіювати текст</button>`:''}<button data-d="${i}">${w?'Повернути':'Написав'}</button></div></div>`}).join('')||'<p>Тут нікого нема.</p>';$('more').hidden=a.length<=S.lim}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)copy(text(view[b.dataset.c]),b);else{const x=view[b.dataset.d];mark(x,!!wrote(x));list();today()}};
+$('find').oninput=()=>{S.lim=LIM;list()};$('more').onclick=()=>{S.lim+=30;list()};
+async function copy(t,b){const o=b.dataset.o||(b.dataset.o=b.textContent);let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'Скопійовано':'Не вийшло';setTimeout(()=>b.textContent=o,1500)}
+let dl=null;if(window.claude?.use)claude.use('downloads').then(x=>dl=x).catch(()=>{});
+async function give(n,t,b){try{if(dl)await dl.save({filename:n,data:t});else if(CFG.links){const u=URL.createObjectURL(new Blob([t],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(u),4e3)}else await copy(t,b)}catch{}}
+const qv=v=>{v=String(v);if(/^[=@\-+\t\r]/.test(v)&&!/^\+\d+$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+$('exp').onclick=e=>{const b=e.currentTarget,a=found().filter(x=>x.c.phone&&may(x)&&!wrote(x));if(!a.length){b.textContent='Нема кому';setTimeout(()=>b.textContent='Зберегти список',1500);return}give('pryvid.csv','\uFEFF'+['Контакт;Клієнт;Привід;Останнє;Текст',...a.map(x=>[x.c.phone,x.c.name,Z.reasons[x.k].n,x.c.main,text(x)].map(qv).join(';'))].join('\r\n'),b)};
+$('tplb').onclick=e=>give('pryvid-shablon.csv','\uFEFFДата;Клієнт;Телефон;Що купив;Сума;Статус;Згода\r\n05.11.2026;Коваль Оксана;0500000001;Приклад;650;виконано;так\r\n07.12.2026;Ткач Ірина;0500000002;Приклад;900;думає;так\r\n',e.currentTarget);
+
+function proof(){const b=S.bt,x=b&&b.base?b.hit/b.N/b.base:0;$('prf').hidden=!(b&&b.N>=20&&x>1.15);if($('prf').hidden)return;const p=b.hit/b.N*100,z=b.base*100,H=S.cfg.H;$('bh').textContent='Прогноз влучає в '+x.toFixed(1).replace('.',',')+' раза частіше, ніж навмання';$('bt').textContent='Перевірка на минулому'+(S.demo?' (вигадані дані)':'')+': '+b.res.length+' '+pl(b.res.length,'раз','рази','разів')+' стаю на '+dd(H)+' раніше, називаю людей, не бачачи майбутнього, і дивлюсь, хто справді повернувся.';
+ $('bars').innerHTML=[['a','Кого назвав «Привід»',p,b.hit,b.N],['','Усі підряд',z,b.back,b.all]].map(r=>`<div class="${r[0]}"><span>${r[1]}: ${nf(r[3])} з ${nf(r[4])}</span><i style="width:${Math.max(1,r[2]/Math.max(p,z)*100)}%"></i><b>${r[2].toFixed(0)}% повернулись</b></div>`).join('')}
+
+// ——— налаштування й відгук
+function sets(){$('sD').value=U.day||10;$('sT').value=term()||'';$('ctl').checked=U.ctl!==0;$('sC').innerHTML=[['','не вказано'],['all','є від усіх'],['col','є у файлі'],['none','ще ні']].map(x=>`<option value="${x[0]}"${(U.cons||'')===x[0]?' selected':''}>${x[1]}</option>`).join('');const k=$('sR').value;$('sR').innerHTML=ORDER.filter(k=>KW()[k]).map(k=>`<option value="${k}">${Z.reasons[k].n}</option>`).join('');if(KW()[k])$('sR').value=k;$('tpl').value=tplOf($('sR').value)}
+$('sR').onchange=()=>$('tpl').value=tplOf($('sR').value);$('tpl').onchange=()=>{const k=$('sR').value;LS.set('t.'+k+(k==='cyc'?'.'+S.b.w:''),$('tpl').value||null);$('tpl').value=tplOf(k);today()};
+$('sD').onchange=()=>{U.day=+$('sD').value;LS.set('user',U);today()};$('sT').onchange=()=>{const v=parseInt($('sT').value);U.term=v>6&&v<4000?v:0;LS.set('user',U);find();draw()};$('sC').onchange=()=>{U.cons=$('sC').value;LS.set('user',U);draw()};$('ctl').onchange=()=>{U.ctl=$('ctl').checked?1:0;LS.set('user',U);today()};
+const Q={q1:['Ні','Трохи','Корисно','Дуже'],q2:['Файл не прочитався','Не ті люди','Складно розібратись','Нема автовідправки','Нема моєї справи','Нічого'],q3:['0 грн','до 200 грн','200–400 грн','400–800 грн','понад 800 грн']};
+for(const k in Q)$(k).innerHTML=Q[k].map((x,i)=>`<label><input type="${k==='q2'?'checkbox':'radio'}" name="${k}" value="${i}"><span>${x}</span></label>`).join('');
+const got=k=>[...document.querySelectorAll(`[name=${k}]:checked`)].map(x=>Q[k][x.value]);
+function fbk(){S.fb=['Відгук про «Привід»','Справа: '+S.b.n,got('q1')[0]&&'Користь: '+got('q1')[0],got('q2').length&&'Завадило: '+got('q2').join(', '),got('q3')[0]&&'Платив би: '+got('q3')[0],$('ft').value.trim()&&'Коментар: '+$('ft').value.trim(),S.demo?'Дивився приклад':'Свій список: '+S.cl.length+', приводів '+S.rs.length].filter(Boolean).join('\n');$('fs').href='https://t.me/'+CFG.tg+'?text='+encodeURIComponent(S.fb)}
+$('fb').oninput=fbk;$('fcp').onclick=e=>copy(S.fb,e.currentTarget);
+
+// ——— сторінка, що продає
+const TOP=['Манікюр','Торти на замовлення','Автосервіс','Одяг','Ремонт квартир','Квіти','Зоотовари, корм','Кондиціонери'];
+const norm=s=>s.toLowerCase().replace(/[’'ʼ]/g,'');
+const SYN={нігті:'Манікюр',нігтів:'Манікюр',стрижк:'Перукарня',волосся:'Перукарня',сто:'Автосервіс',машин:'Автосервіс',кафе:'Кавʼярня',ресторан:'Кавʼярня',піца:'Доставка їжі',суші:'Доставка їжі',торт:'Торти на замовлення',кондитер:'Торти на замовлення',собак:'Зоотовари, корм',клінінг:'Прибирання',зуб:'Стоматологія',тренер:'Спортзал, фітнес',англійськ:'Мовні курси',сайт:'SMM, дизайн, сайти',меблі:'Меблі',букет:'Квіти',вії:'Брови й вії',будинок:'Подобова оренда',квартир:'Нерухомість',опт:'Оптовий склад',свічк:'Подарунки, handmade',парфум:'Косметика',телефон:'Техніка, гаджети',сантехн:'Електрик, сантехнік'};
+function sugg(inp,box){const q=norm(inp.value.trim());let a;if(!q)a=TOP.slice(0,innerWidth<700?6:8).map(n=>Z.list.find(b=>b.n===n));else{a=Z.list.filter(b=>norm(b.n).includes(q));for(const s in SYN)if(s.startsWith(q)||q.startsWith(s)){const b=Z.list.find(b=>b.n===SYN[s]);if(b&&!a.includes(b))a.push(b)}if(q.length>2)for(const b of Z.list)if(!a.includes(b)&&(norm(b.g).includes(q)||b.it.some(i=>norm(i[0]).includes(q))))a.push(b);a=a.slice(0,8);if(!a.length)a=[Z.list.at(-1)]}if(!q&&!a.includes(S.b))a=[S.b,...a.slice(0,-1)];$(box).innerHTML=a.map(b=>`<button data-b="${b.i}" aria-pressed="${b===S.b}">${esc(b.n)}</button>`).join('')}
+function choose(b){if(b!==S.b)U.term=0;S.b=b;LS.set('biz',b.n);if(S.demo)showDemo();else{find();draw()}receipt();whys();sugg($('bz'),'sug');sugg($('bz2'),'sug2')}
+for(const[i,b]of[['bz','sug'],['bz2','sug2']]){$(i).oninput=()=>sugg($(i),b);$(b).onclick=e=>{const z=e.target.closest('button');if(!z)return;$(i).value='';choose(Z.list[z.dataset.b]);if(i==='bz2')$('chw').hidden=true};$(i).onkeydown=e=>{if(e.key==='Enter'){const z=$(b).querySelector('button');if(z)z.click()}}}
+$('chb').onclick=()=>{$('chw').hidden=!$('chw').hidden;if(!$('chw').hidden)$('bz2').focus()};
+function receipt(){const x=demo(S.b),t=Date.now(),cfg=P.tune(x.R,t,{}).cfg,cl=P.clients(x.R,t,cfg),m=P.train(cl,t,cfg);P.score(cl,m,t,cfg);const use=P.reasons(cl,x.L,m,t,cfg,KW(),S.b.k==='C'?S.b.it[0][1]:0).slice(0,6);
+ const sh=c=>{if(S.b.k==='G')return cutS(c.name,20);const w=c.name.split(' ');return w[1]+' '+w[0][0]+'.'},sum=use.reduce((s,z)=>s+(pays(z)?z.base:0),0);
+ $('rc').innerHTML=`<p class="c" style="font-size:19px;font-weight:700">ПРИВІД</p><p class="c">${esc(S.b.n)}</p><p class="c">${new Date().toLocaleDateString('uk-UA')}</p><hr>${use.map(z=>`<div class="l"><span>${esc(sh(z.c))}</span><span>${pays(z)?nf(z.base)+' грн':'відгук'}</span></div><p class="q">${({cyc:'пора знову',lead:'питали й зникли',term:'підходить строк',year:'торік у цей час',next:'візьмуть ще: '+esc(cutS(z.b||'',17)),care:'спитати, як усе',refer:'попросити порадити',drop:'беруть менше',lost:'давно не було'})[z.k]}</p>`).join('')}<hr><div class="l tt"><span>НА СЬОГОДНІ</span></div><div class="l tt"><span>можливо</span><span>${nf(sum)} грн</span></div><hr><p class="c">приклад, клієнти вигадані</p>`;
+ const w=$('rcw');w.classList.remove('go');void w.offsetWidth;w.classList.add('go')}
+function whys(){const g=S.b.it[0][2]*.3,nn=Math.max(1,Math.ceil(CFG.price/g));$('prh').textContent='Місяць окуповує '+(nn===1?'один повернений клієнт':nf(nn)+' '+pl(nn,'повернений клієнт','повернені клієнти','повернених клієнтів'));$('prn').textContent='Рахунок для справи «'+S.b.n+'»: '+S.b.it[0][0].toLowerCase()+' за '+nf(S.b.it[0][2])+' грн, з яких ваші 30%.';const k=KW();$('whyn').textContent='Для справи «'+S.b.n+'» найсильніші позначені. Інші теж працюють, якщо дані це покажуть.';$('rs').innerHTML=ORDER.filter(x=>k[x]).sort((a,b)=>k[b]-k[a]).concat(ORDER.filter(x=>!k[x])).map(x=>`<div class="${k[x]>=1?'on':''}"><h3>${Z.reasons[x].n}</h3><p>${Z.reasons[x].t}</p></div>`).join('')}
+const ic=p=>`<svg viewBox="0 0 44 44" fill="none" stroke="#17130c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
+$('srcs').innerHTML=[['Відправлення','Звіт із кабінету служби доставки: там уже є імена, телефони й дати.',ic('<path d="M5 14 22 6l17 8v17l-17 8-17-8z" fill="#ffd02e"/><path d="M5 14l17 8 17-8M22 22v17"/>')],['Кабінет або каса','Замовлення з маркетплейсу, магазину, програми запису чи каси у форматі Excel.',ic('<rect x="6" y="7" width="32" height="23" rx="3" fill="#ffd02e"/><path d="M15 38h14M22 30v8M12 23l6-6 5 4 9-8"/>')],['Своя таблиця','Google Таблиці або Excel. Просто скопіюйте й вставте.',ic('<rect x="6" y="7" width="32" height="30" rx="3" fill="#ffd02e"/><path d="M6 17h32M6 27h32M17 7v30"/>')],['Зошит','Візьміть шаблон і впишіть хоча б двадцять останніх. Для початку досить.',ic('<path d="M10 5h24a3 3 0 0 1 3 3v31H13a4 4 0 0 1-4-4V8" fill="#ffd02e"/><path d="M9 35a4 4 0 0 1 4-4h24M17 13h13M17 20h9"/>')]].map(x=>`<div>${x[2]}<h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+$('vs').innerHTML=[['Коли починає працювати','Коли клієнти зареєструються й прийдуть знову','Після налаштування й навчання','Одразу: дали список, маєте кому писати'],['Що треба від клієнта','Встановити картку чи бота','Нічого','Нічого'],['Що каже робити','Дати знижку або бонус','Вести угоди','Кому, чому й що написати'],['Кому не підходить','Де купують раз на кілька років','Де угод небагато й ведеш їх сам','Хто не має жодного запису про клієнтів']].map(r=>`<tr><th>${r[0]}</th><td data-l="Картка лояльності">${r[1]}</td><td data-l="CRM">${r[2]}</td><td class="us" data-l="Привід">${r[3]}</td></tr>`).join('');
+
+$('pl').innerHTML=[['Спробувати','0 грн','Усі приводи видно, писати можна 10 людям на місяць.','','Почати'],['Працювати',CFG.price+' грн','на місяць. Без обмежень, замір прибутку, збереження списків.','m','Спробувати'],['Зробіть за мене','1 900 грн','разово. Зберемо ваш список, налаштуємо приводи й тексти, покажемо перші десять людей.','','Подивитись приклад']].map(x=>`<div class="${x[3]}"><h3>${x[0]}</h3><p class="big">${x[1]}</p><p>${x[2]}</p><button class="${x[3]?'pri':''}" data-go="tool">${x[4]}</button></div>`).join('');
+$('fq').innerHTML=[['У мене купують раз у житті. Це для мене?','Так, якщо є хоча б заявки. Тоді головні приводи інші: повернутись до тих, хто питав ціну й зник, попросити відгук і рекомендацію.'],['Куди потрапляє мій список?','Нікуди. Усе рахується у вашому браузері й там же зберігається. Стерти можна однією кнопкою.'],['Воно саме розсилає?','Ні. Ви копіюєте готовий текст і надсилаєте зі свого номера. Так пише жива людина, і відповідають охочіше, ніж розсилці.'],['Чи законно писати клієнтам?','Для реклами потрібна попередня згода клієнта. «Привід» питає про неї і без згоди показує лише тих, хто сам звертався або щойно був клієнтом. Фразу, щоб узяти згоду, теж дає.'],['А якщо нічого не продасться?','Побачите це в цифрах. Частині людей навмисно не пишете, і стає ясно, чи повідомлення справді додають продажі.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+const go=(v,up)=>{const t=v==='tool';$('land').hidden=t;$('tool').hidden=!t;if(up)setTimeout(()=>{const p=$('pastew');p.hidden=false},0);scrollTo({top:0,behavior:'instant'})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const v=b.dataset.go;if(v==='tool'){history.replaceState(null,'','#tool')}else history.replaceState(null,'','#start');go(v,b.dataset.up)});
+addEventListener('hashchange',()=>go(location.hash==='#tool'?'tool':'land'));
+$('rate').value=U.rate||8;$('marg').value=U.marg||30;
+window.__t={toRows:x=>toRows(x),guess:x=>guess(x),S,demo,choose,result,setSent:v=>{sent=v},money,Z,may,text};
+sugg($('bz'),'sug');sugg($('bz2'),'sug2');receipt();whys();
+(async()=>{const r=await load();if(r?.o){S.demo=false;run(r.o,r.L)}else showDemo();if(location.hash==='#tool'||r?.o)go('tool')})();
+
+}
+</script>
+</body></html>
