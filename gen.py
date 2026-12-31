@@ -265,7 +265,7 @@ def head(title, desc, path, ld, root, robots='index,follow,max-image-preview:lar
 
 def header(root, back=False):
     nav = (f'<a class="navlink" href="{root}">← Усі модулі</a>' if back else
-           f'<nav class="nav"><a href="{root}#modules">Модулі</a><a href="{root}{MARKET_SLUG}/">{MK["nav"]}</a><a href="{root}#services">Послуги</a><a href="{root}#how">Як працюємо</a><a href="{root}tsiny/">' + ('Ціни' if not RU else 'Цены') + '</a>' + ('' if RU else f'<a href="{root}povtor/">Повторні продажі</a>') + f'<a href="{root}statti/">Статті</a><a href="{root}#contact">Контакти</a></nav>')
+           f'<nav class="nav"><a href="{root}#modules">Модулі</a><a href="{root}{MARKET_SLUG}/">{MK["nav"]}</a><a href="{root}#services">Послуги</a><a href="{root}#how">Як працюємо</a><a href="{root}tsiny/">' + ('Ціни' if not RU else 'Цены') + f'</a><a href="{root}statti/">Статті</a><a href="{root}#contact">Контакти</a></nav>')
     strip = f'<a class="promo" href="{root}tsiny/">{PROMO}</a>\n' if PROMO else ''
     return strip + f'<header class="wrap top"><a class="logo" href="{root}"><span class="mark">{LOGO_SVG}</span>{BRAND}</a>{nav}</header>\n'
 
@@ -675,7 +675,7 @@ json.dump(LM, open(LM_FILE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1
 def lm(u):
     return LM.get(u, {}).get('d', TODAY)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + ''.join(
-    f'  <url><loc>{BASE}{p}{u}</loc><lastmod>{lm(u)}</lastmod>{alt(u)}</url>\n' for u in urls for p in ('', '/ru')) + f'  <url><loc>{BASE}/povtor/</loc></url>\n' + '</urlset>\n'
+    f'  <url><loc>{BASE}{p}{u}</loc><lastmod>{lm(u)}</lastmod>{alt(u)}</url>\n' for u in urls for p in ('', '/ru')) + '</urlset>\n'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
 open(os.path.join(OUT, 'favicon.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#16181D"/><path d="M6 16h6l4-9 4 18 4-9h2" fill="none" stroke="#C6F26B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
